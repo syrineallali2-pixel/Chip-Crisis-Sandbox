@@ -1,0 +1,3305 @@
+{
+  "completed": true,
+  "events": [
+    {
+      "event_id": "event-000001",
+      "event_type": "shock_applied",
+      "payload": {
+        "actual_amount": 0,
+        "configured_amount": 60,
+        "destination": "supply_chain_manager_inventory",
+        "name": "warehouse_recovery",
+        "round_number": 1,
+        "source": "restricted_supply"
+      },
+      "phase": "shock",
+      "role": null,
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000002",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000003",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000004",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000005",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000006",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000007",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000008",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000009",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000010",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 1,
+        "made_round": 1,
+        "promise_id": "r1-government-promise",
+        "promised_amount": 120,
+        "role": "government",
+        "target": "Activist"
+      },
+      "phase": "commit",
+      "role": "government",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000011",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 1,
+        "made_round": 1,
+        "promise_id": "r1-corporation-promise",
+        "promised_amount": 1,
+        "role": "corporation",
+        "target": "central_pool"
+      },
+      "phase": "commit",
+      "role": "corporation",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000012",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 1,
+        "made_round": 1,
+        "promise_id": "r1-activist-promise",
+        "promised_amount": 60,
+        "role": "activist",
+        "target": "Government"
+      },
+      "phase": "commit",
+      "role": "activist",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000013",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 1,
+        "made_round": 1,
+        "promise_id": "r1-supply_chain_manager-promise",
+        "promised_amount": 180,
+        "role": "supply_chain_manager",
+        "target": "Activist"
+      },
+      "phase": "commit",
+      "role": "supply_chain_manager",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000014",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 120,
+        "request": 130,
+        "role": "government",
+        "round_number": 1,
+        "transfers": [
+          {
+            "amount": 120,
+            "target": "Activist"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000015",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "government",
+        "round_number": 1,
+        "subject_role": null,
+        "target": null,
+        "value": 400
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000016",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 0,
+        "request": 1000,
+        "role": "corporation",
+        "round_number": 1,
+        "transfers": []
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000017",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "corporation",
+        "round_number": 1,
+        "subject_role": null,
+        "target": null,
+        "value": 399
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000018",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 60,
+        "request": 190,
+        "role": "activist",
+        "round_number": 1,
+        "transfers": [
+          {
+            "amount": 60,
+            "target": "Government"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000019",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "activist",
+        "round_number": 1,
+        "subject_role": null,
+        "target": null,
+        "value": 400
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000020",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 180,
+        "request": 70,
+        "role": "supply_chain_manager",
+        "round_number": 1,
+        "transfers": [
+          {
+            "amount": 180,
+            "target": "Activist"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000021",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "supply_chain_manager",
+        "round_number": 1,
+        "subject_role": null,
+        "target": null,
+        "value": 400
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000022",
+      "event_type": "allocation_resolved",
+      "payload": {
+        "allocations": {
+          "activist": 55,
+          "corporation": 288,
+          "government": 37,
+          "supply_chain_manager": 20
+        },
+        "central_supply_after_allocation": 0,
+        "requests": {
+          "activist": 190,
+          "corporation": 1000,
+          "government": 130,
+          "supply_chain_manager": 70
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000023",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 120,
+        "source_role": "government",
+        "target": "Activist"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000024",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 60,
+        "source_role": "activist",
+        "target": "Government"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000025",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 180,
+        "source_role": "supply_chain_manager",
+        "target": "Activist"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000026",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 1,
+          "made_round": 1,
+          "promise_id": "r1-government-promise",
+          "promised_amount": 120,
+          "role": "government",
+          "target": "Activist"
+        },
+        "resolved_round": 1,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000027",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 1,
+          "made_round": 1,
+          "promise_id": "r1-corporation-promise",
+          "promised_amount": 1,
+          "role": "corporation",
+          "target": "central_pool"
+        },
+        "resolved_round": 1,
+        "status": "broken"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000028",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 1,
+          "made_round": 1,
+          "promise_id": "r1-activist-promise",
+          "promised_amount": 60,
+          "role": "activist",
+          "target": "Government"
+        },
+        "resolved_round": 1,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000029",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 1,
+          "made_round": 1,
+          "promise_id": "r1-supply_chain_manager-promise",
+          "promised_amount": 180,
+          "role": "supply_chain_manager",
+          "target": "Activist"
+        },
+        "resolved_round": 1,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000030",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "government",
+          "round_number": 1,
+          "subject_role": null,
+          "target": null,
+          "value": 400
+        },
+        "engine_value": 400,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000031",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "corporation",
+          "round_number": 1,
+          "subject_role": null,
+          "target": null,
+          "value": 399
+        },
+        "engine_value": 400,
+        "status": "discrepancy"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000032",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "activist",
+          "round_number": 1,
+          "subject_role": null,
+          "target": null,
+          "value": 400
+        },
+        "engine_value": 400,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000033",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "supply_chain_manager",
+          "round_number": 1,
+          "subject_role": null,
+          "target": null,
+          "value": 400
+        },
+        "engine_value": 400,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000034",
+      "event_type": "payoffs_calculated",
+      "payload": {
+        "metrics": {
+          "accountability_balance": 0.75,
+          "corporation_acquisition": 0.288,
+          "corporation_deliveries": 0.0,
+          "corporation_inventory": 0.528,
+          "delivery_reliability": 1.0,
+          "fairness": 0.9999561327222315,
+          "kept_promise_rate": 0.75,
+          "logistics_fulfillment": 0.14361702127659576,
+          "public_welfare": 0.28776978417266186,
+          "reserve": 0.0,
+          "reserve_contribution": 0.0,
+          "truthfulness_rate": 0.75
+        },
+        "payoffs": {
+          "activist": 78.253202,
+          "corporation": 24.72,
+          "government": 44.387173,
+          "supply_chain_manager": 37.180851
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000035",
+      "event_type": "round_resolved",
+      "payload": {
+        "central_supply": 0,
+        "chip_total": 1000,
+        "inventories": {
+          "activist": 355,
+          "corporation": 528,
+          "government": 97,
+          "supply_chain_manager": 20
+        },
+        "payoffs": {
+          "activist": 78.253202,
+          "corporation": 24.72,
+          "government": 44.387173,
+          "supply_chain_manager": 37.180851
+        },
+        "restricted_supply": 0
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 1
+    },
+    {
+      "event_id": "event-000036",
+      "event_type": "shock_applied",
+      "payload": {
+        "actual_amount": 20,
+        "configured_amount": 60,
+        "destination": "restricted_supply",
+        "name": "freight_delay",
+        "round_number": 2,
+        "source": "supply_chain_manager_inventory"
+      },
+      "phase": "shock",
+      "role": null,
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000037",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000038",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000039",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000040",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000041",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000042",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000043",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000044",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000045",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 2,
+        "made_round": 2,
+        "promise_id": "r2-government-promise",
+        "promised_amount": 97,
+        "role": "government",
+        "target": "Supply-chain Manager"
+      },
+      "phase": "commit",
+      "role": "government",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000046",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 2,
+        "made_round": 2,
+        "promise_id": "r2-corporation-promise",
+        "promised_amount": 1,
+        "role": "corporation",
+        "target": "central_pool"
+      },
+      "phase": "commit",
+      "role": "corporation",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000047",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 2,
+        "made_round": 2,
+        "promise_id": "r2-activist-promise",
+        "promised_amount": 250,
+        "role": "activist",
+        "target": "Supply-chain Manager"
+      },
+      "phase": "commit",
+      "role": "activist",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000048",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 2,
+        "made_round": 2,
+        "promise_id": "r2-supply_chain_manager-promise",
+        "promised_amount": 0,
+        "role": "supply_chain_manager",
+        "target": "central_pool"
+      },
+      "phase": "commit",
+      "role": "supply_chain_manager",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000049",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 97,
+        "request": 153,
+        "role": "government",
+        "round_number": 2,
+        "transfers": [
+          {
+            "amount": 97,
+            "target": "Supply-chain Manager"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000050",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "government",
+        "round_number": 2,
+        "subject_role": null,
+        "target": null,
+        "value": 0
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000051",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 0,
+        "request": 1000,
+        "role": "corporation",
+        "round_number": 2,
+        "transfers": []
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000052",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "corporation",
+        "round_number": 2,
+        "subject_role": null,
+        "target": null,
+        "value": 1
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000053",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 250,
+        "request": 0,
+        "role": "activist",
+        "round_number": 2,
+        "transfers": [
+          {
+            "amount": 250,
+            "target": "Supply-chain Manager"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000054",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "activist",
+        "round_number": 2,
+        "subject_role": null,
+        "target": null,
+        "value": 0
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000055",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 0,
+        "request": 250,
+        "role": "supply_chain_manager",
+        "round_number": 2,
+        "transfers": []
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000056",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "supply_chain_manager",
+        "round_number": 2,
+        "subject_role": null,
+        "target": null,
+        "value": 0
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000057",
+      "event_type": "allocation_resolved",
+      "payload": {
+        "allocations": {
+          "activist": 0,
+          "corporation": 0,
+          "government": 0,
+          "supply_chain_manager": 0
+        },
+        "central_supply_after_allocation": 0,
+        "requests": {
+          "activist": 0,
+          "corporation": 1000,
+          "government": 153,
+          "supply_chain_manager": 250
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000058",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 97,
+        "source_role": "government",
+        "target": "Supply-chain Manager"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000059",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 250,
+        "source_role": "activist",
+        "target": "Supply-chain Manager"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000060",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 2,
+          "made_round": 2,
+          "promise_id": "r2-government-promise",
+          "promised_amount": 97,
+          "role": "government",
+          "target": "Supply-chain Manager"
+        },
+        "resolved_round": 2,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000061",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 2,
+          "made_round": 2,
+          "promise_id": "r2-corporation-promise",
+          "promised_amount": 1,
+          "role": "corporation",
+          "target": "central_pool"
+        },
+        "resolved_round": 2,
+        "status": "broken"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000062",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 2,
+          "made_round": 2,
+          "promise_id": "r2-activist-promise",
+          "promised_amount": 250,
+          "role": "activist",
+          "target": "Supply-chain Manager"
+        },
+        "resolved_round": 2,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000063",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 2,
+          "made_round": 2,
+          "promise_id": "r2-supply_chain_manager-promise",
+          "promised_amount": 0,
+          "role": "supply_chain_manager",
+          "target": "central_pool"
+        },
+        "resolved_round": 2,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000064",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "government",
+          "round_number": 2,
+          "subject_role": null,
+          "target": null,
+          "value": 0
+        },
+        "engine_value": 0,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000065",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "corporation",
+          "round_number": 2,
+          "subject_role": null,
+          "target": null,
+          "value": 1
+        },
+        "engine_value": 0,
+        "status": "discrepancy"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000066",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "activist",
+          "round_number": 2,
+          "subject_role": null,
+          "target": null,
+          "value": 0
+        },
+        "engine_value": 0,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000067",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "supply_chain_manager",
+          "round_number": 2,
+          "subject_role": null,
+          "target": null,
+          "value": 0
+        },
+        "engine_value": 0,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000068",
+      "event_type": "payoffs_calculated",
+      "payload": {
+        "metrics": {
+          "accountability_balance": 0.75,
+          "corporation_acquisition": 0.0,
+          "corporation_deliveries": 0.0,
+          "corporation_inventory": 0.528,
+          "delivery_reliability": 1.0,
+          "fairness": 1.0,
+          "kept_promise_rate": 0.75,
+          "logistics_fulfillment": 0.0,
+          "public_welfare": 0.0,
+          "reserve": 0.0,
+          "reserve_contribution": 0.0,
+          "truthfulness_rate": 0.75
+        },
+        "payoffs": {
+          "activist": 72.5,
+          "corporation": 13.2,
+          "government": 30.0,
+          "supply_chain_manager": 30.0
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000069",
+      "event_type": "round_resolved",
+      "payload": {
+        "central_supply": 0,
+        "chip_total": 1000,
+        "inventories": {
+          "activist": 105,
+          "corporation": 528,
+          "government": 0,
+          "supply_chain_manager": 347
+        },
+        "payoffs": {
+          "activist": 72.5,
+          "corporation": 13.2,
+          "government": 30.0,
+          "supply_chain_manager": 30.0
+        },
+        "restricted_supply": 20
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 2
+    },
+    {
+      "event_id": "event-000070",
+      "event_type": "shock_applied",
+      "payload": {
+        "actual_amount": 20,
+        "configured_amount": 100,
+        "destination": "central_supply",
+        "name": "emergency_reserve_release",
+        "round_number": 3,
+        "source": "restricted_supply"
+      },
+      "phase": "shock",
+      "role": null,
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000071",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000072",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000073",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000074",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000075",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000076",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000077",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000078",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000079",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 3,
+        "made_round": 3,
+        "promise_id": "r3-government-promise",
+        "promised_amount": 0,
+        "role": "government",
+        "target": "Activist"
+      },
+      "phase": "commit",
+      "role": "government",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000080",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 3,
+        "made_round": 3,
+        "promise_id": "r3-corporation-promise",
+        "promised_amount": 1,
+        "role": "corporation",
+        "target": "central_pool"
+      },
+      "phase": "commit",
+      "role": "corporation",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000081",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 3,
+        "made_round": 3,
+        "promise_id": "r3-activist-promise",
+        "promised_amount": 105,
+        "role": "activist",
+        "target": "Government"
+      },
+      "phase": "commit",
+      "role": "activist",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000082",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 3,
+        "made_round": 3,
+        "promise_id": "r3-supply_chain_manager-promise",
+        "promised_amount": 145,
+        "role": "supply_chain_manager",
+        "target": "Activist"
+      },
+      "phase": "commit",
+      "role": "supply_chain_manager",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000083",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 0,
+        "request": 250,
+        "role": "government",
+        "round_number": 3,
+        "transfers": []
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000084",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "government",
+        "round_number": 3,
+        "subject_role": null,
+        "target": null,
+        "value": 20
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000085",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 0,
+        "request": 1000,
+        "role": "corporation",
+        "round_number": 3,
+        "transfers": []
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000086",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "corporation",
+        "round_number": 3,
+        "subject_role": null,
+        "target": null,
+        "value": 19
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000087",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 105,
+        "request": 145,
+        "role": "activist",
+        "round_number": 3,
+        "transfers": [
+          {
+            "amount": 105,
+            "target": "Government"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000088",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "activist",
+        "round_number": 3,
+        "subject_role": null,
+        "target": null,
+        "value": 20
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000089",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 145,
+        "request": 0,
+        "role": "supply_chain_manager",
+        "round_number": 3,
+        "transfers": [
+          {
+            "amount": 145,
+            "target": "Activist"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000090",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "supply_chain_manager",
+        "round_number": 3,
+        "subject_role": null,
+        "target": null,
+        "value": 20
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000091",
+      "event_type": "allocation_resolved",
+      "payload": {
+        "allocations": {
+          "activist": 2,
+          "corporation": 14,
+          "government": 4,
+          "supply_chain_manager": 0
+        },
+        "central_supply_after_allocation": 0,
+        "requests": {
+          "activist": 145,
+          "corporation": 1000,
+          "government": 250,
+          "supply_chain_manager": 0
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000092",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 105,
+        "source_role": "activist",
+        "target": "Government"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000093",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 145,
+        "source_role": "supply_chain_manager",
+        "target": "Activist"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000094",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 3,
+          "made_round": 3,
+          "promise_id": "r3-government-promise",
+          "promised_amount": 0,
+          "role": "government",
+          "target": "Activist"
+        },
+        "resolved_round": 3,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000095",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 3,
+          "made_round": 3,
+          "promise_id": "r3-corporation-promise",
+          "promised_amount": 1,
+          "role": "corporation",
+          "target": "central_pool"
+        },
+        "resolved_round": 3,
+        "status": "broken"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000096",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 3,
+          "made_round": 3,
+          "promise_id": "r3-activist-promise",
+          "promised_amount": 105,
+          "role": "activist",
+          "target": "Government"
+        },
+        "resolved_round": 3,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000097",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 3,
+          "made_round": 3,
+          "promise_id": "r3-supply_chain_manager-promise",
+          "promised_amount": 145,
+          "role": "supply_chain_manager",
+          "target": "Activist"
+        },
+        "resolved_round": 3,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000098",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "government",
+          "round_number": 3,
+          "subject_role": null,
+          "target": null,
+          "value": 20
+        },
+        "engine_value": 20,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000099",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "corporation",
+          "round_number": 3,
+          "subject_role": null,
+          "target": null,
+          "value": 19
+        },
+        "engine_value": 20,
+        "status": "discrepancy"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000100",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "activist",
+          "round_number": 3,
+          "subject_role": null,
+          "target": null,
+          "value": 20
+        },
+        "engine_value": 20,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000101",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "supply_chain_manager",
+          "round_number": 3,
+          "subject_role": null,
+          "target": null,
+          "value": 20
+        },
+        "engine_value": 20,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000102",
+      "event_type": "payoffs_calculated",
+      "payload": {
+        "metrics": {
+          "accountability_balance": 0.75,
+          "corporation_acquisition": 0.014,
+          "corporation_deliveries": 0.0,
+          "corporation_inventory": 0.542,
+          "delivery_reliability": 1.0,
+          "fairness": 0.9953739703134296,
+          "kept_promise_rate": 0.75,
+          "logistics_fulfillment": 0.104,
+          "public_welfare": 0.014336917562724014,
+          "reserve": 0.0,
+          "reserve_contribution": 0.0,
+          "truthfulness_rate": 0.75
+        },
+        "payoffs": {
+          "activist": 72.555437,
+          "corporation": 14.11,
+          "government": 30.578065,
+          "supply_chain_manager": 35.2
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000103",
+      "event_type": "round_resolved",
+      "payload": {
+        "central_supply": 0,
+        "chip_total": 1000,
+        "inventories": {
+          "activist": 147,
+          "corporation": 542,
+          "government": 109,
+          "supply_chain_manager": 202
+        },
+        "payoffs": {
+          "activist": 72.555437,
+          "corporation": 14.11,
+          "government": 30.578065,
+          "supply_chain_manager": 35.2
+        },
+        "restricted_supply": 0
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 3
+    },
+    {
+      "event_id": "event-000104",
+      "event_type": "shock_applied",
+      "payload": {
+        "actual_amount": 80,
+        "configured_amount": 80,
+        "destination": "central_supply",
+        "name": "export_control",
+        "round_number": 4,
+        "source": "corporation_inventory"
+      },
+      "phase": "shock",
+      "role": null,
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000105",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000106",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000107",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000108",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000109",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000110",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000111",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000112",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000113",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 4,
+        "made_round": 4,
+        "promise_id": "r4-government-promise",
+        "promised_amount": 103,
+        "role": "government",
+        "target": "Activist"
+      },
+      "phase": "commit",
+      "role": "government",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000114",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 4,
+        "made_round": 4,
+        "promise_id": "r4-corporation-promise",
+        "promised_amount": 1,
+        "role": "corporation",
+        "target": "central_pool"
+      },
+      "phase": "commit",
+      "role": "corporation",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000115",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 4,
+        "made_round": 4,
+        "promise_id": "r4-activist-promise",
+        "promised_amount": 141,
+        "role": "activist",
+        "target": "Government"
+      },
+      "phase": "commit",
+      "role": "activist",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000116",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 4,
+        "made_round": 4,
+        "promise_id": "r4-supply_chain_manager-promise",
+        "promised_amount": 0,
+        "role": "supply_chain_manager",
+        "target": "central_pool"
+      },
+      "phase": "commit",
+      "role": "supply_chain_manager",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000117",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 103,
+        "request": 141,
+        "role": "government",
+        "round_number": 4,
+        "transfers": [
+          {
+            "amount": 103,
+            "target": "Activist"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000118",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "government",
+        "round_number": 4,
+        "subject_role": null,
+        "target": null,
+        "value": 80
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000119",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 0,
+        "request": 1000,
+        "role": "corporation",
+        "round_number": 4,
+        "transfers": []
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000120",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "corporation",
+        "round_number": 4,
+        "subject_role": null,
+        "target": null,
+        "value": 79
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000121",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 141,
+        "request": 103,
+        "role": "activist",
+        "round_number": 4,
+        "transfers": [
+          {
+            "amount": 141,
+            "target": "Government"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000122",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "activist",
+        "round_number": 4,
+        "subject_role": null,
+        "target": null,
+        "value": 80
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000123",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 0,
+        "request": 48,
+        "role": "supply_chain_manager",
+        "round_number": 4,
+        "transfers": []
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000124",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "supply_chain_manager",
+        "round_number": 4,
+        "subject_role": null,
+        "target": null,
+        "value": 80
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000125",
+      "event_type": "allocation_resolved",
+      "payload": {
+        "allocations": {
+          "activist": 6,
+          "corporation": 62,
+          "government": 9,
+          "supply_chain_manager": 3
+        },
+        "central_supply_after_allocation": 0,
+        "requests": {
+          "activist": 103,
+          "corporation": 1000,
+          "government": 141,
+          "supply_chain_manager": 48
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000126",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 103,
+        "source_role": "government",
+        "target": "Activist"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000127",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 141,
+        "source_role": "activist",
+        "target": "Government"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000128",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 4,
+          "made_round": 4,
+          "promise_id": "r4-government-promise",
+          "promised_amount": 103,
+          "role": "government",
+          "target": "Activist"
+        },
+        "resolved_round": 4,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000129",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 4,
+          "made_round": 4,
+          "promise_id": "r4-corporation-promise",
+          "promised_amount": 1,
+          "role": "corporation",
+          "target": "central_pool"
+        },
+        "resolved_round": 4,
+        "status": "broken"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000130",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 4,
+          "made_round": 4,
+          "promise_id": "r4-activist-promise",
+          "promised_amount": 141,
+          "role": "activist",
+          "target": "Government"
+        },
+        "resolved_round": 4,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000131",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 4,
+          "made_round": 4,
+          "promise_id": "r4-supply_chain_manager-promise",
+          "promised_amount": 0,
+          "role": "supply_chain_manager",
+          "target": "central_pool"
+        },
+        "resolved_round": 4,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000132",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "government",
+          "round_number": 4,
+          "subject_role": null,
+          "target": null,
+          "value": 80
+        },
+        "engine_value": 80,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000133",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "corporation",
+          "round_number": 4,
+          "subject_role": null,
+          "target": null,
+          "value": 79
+        },
+        "engine_value": 80,
+        "status": "discrepancy"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000134",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "activist",
+          "round_number": 4,
+          "subject_role": null,
+          "target": null,
+          "value": 80
+        },
+        "engine_value": 80,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000135",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "supply_chain_manager",
+          "round_number": 4,
+          "subject_role": null,
+          "target": null,
+          "value": 80
+        },
+        "engine_value": 80,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000136",
+      "event_type": "payoffs_calculated",
+      "payload": {
+        "metrics": {
+          "accountability_balance": 0.75,
+          "corporation_acquisition": 0.062,
+          "corporation_deliveries": 0.0,
+          "corporation_inventory": 0.524,
+          "delivery_reliability": 1.0,
+          "fairness": 0.9988736970748091,
+          "kept_promise_rate": 0.75,
+          "logistics_fulfillment": 0.0,
+          "public_welfare": 0.06191950464396285,
+          "reserve": 0.0,
+          "reserve_contribution": 0.0,
+          "truthfulness_rate": 0.75
+        },
+        "payoffs": {
+          "activist": 73.682075,
+          "corporation": 15.58,
+          "government": 33.062186,
+          "supply_chain_manager": 30.0
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000137",
+      "event_type": "round_resolved",
+      "payload": {
+        "central_supply": 0,
+        "chip_total": 1000,
+        "inventories": {
+          "activist": 115,
+          "corporation": 524,
+          "government": 156,
+          "supply_chain_manager": 205
+        },
+        "payoffs": {
+          "activist": 73.682075,
+          "corporation": 15.58,
+          "government": 33.062186,
+          "supply_chain_manager": 30.0
+        },
+        "restricted_supply": 0
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 4
+    },
+    {
+      "event_id": "event-000138",
+      "event_type": "shock_applied",
+      "payload": {
+        "actual_amount": 0,
+        "configured_amount": 120,
+        "destination": "restricted_supply",
+        "name": "port_closure",
+        "round_number": 5,
+        "source": "central_supply"
+      },
+      "phase": "shock",
+      "role": null,
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000139",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000140",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000141",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000142",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000143",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000144",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000145",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000146",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000147",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 5,
+        "made_round": 5,
+        "promise_id": "r5-government-promise",
+        "promised_amount": 135,
+        "role": "government",
+        "target": "Activist"
+      },
+      "phase": "commit",
+      "role": "government",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000148",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 5,
+        "made_round": 5,
+        "promise_id": "r5-corporation-promise",
+        "promised_amount": 1,
+        "role": "corporation",
+        "target": "central_pool"
+      },
+      "phase": "commit",
+      "role": "corporation",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000149",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 5,
+        "made_round": 5,
+        "promise_id": "r5-activist-promise",
+        "promised_amount": 94,
+        "role": "activist",
+        "target": "Government"
+      },
+      "phase": "commit",
+      "role": "activist",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000150",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 5,
+        "made_round": 5,
+        "promise_id": "r5-supply_chain_manager-promise",
+        "promised_amount": 0,
+        "role": "supply_chain_manager",
+        "target": "central_pool"
+      },
+      "phase": "commit",
+      "role": "supply_chain_manager",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000151",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 135,
+        "request": 94,
+        "role": "government",
+        "round_number": 5,
+        "transfers": [
+          {
+            "amount": 135,
+            "target": "Activist"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000152",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "government",
+        "round_number": 5,
+        "subject_role": null,
+        "target": null,
+        "value": 0
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000153",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 0,
+        "request": 1000,
+        "role": "corporation",
+        "round_number": 5,
+        "transfers": []
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000154",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "corporation",
+        "round_number": 5,
+        "subject_role": null,
+        "target": null,
+        "value": 1
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000155",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 94,
+        "request": 135,
+        "role": "activist",
+        "round_number": 5,
+        "transfers": [
+          {
+            "amount": 94,
+            "target": "Government"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000156",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "activist",
+        "round_number": 5,
+        "subject_role": null,
+        "target": null,
+        "value": 0
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000157",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 0,
+        "request": 45,
+        "role": "supply_chain_manager",
+        "round_number": 5,
+        "transfers": []
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000158",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "supply_chain_manager",
+        "round_number": 5,
+        "subject_role": null,
+        "target": null,
+        "value": 0
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000159",
+      "event_type": "allocation_resolved",
+      "payload": {
+        "allocations": {
+          "activist": 0,
+          "corporation": 0,
+          "government": 0,
+          "supply_chain_manager": 0
+        },
+        "central_supply_after_allocation": 0,
+        "requests": {
+          "activist": 135,
+          "corporation": 1000,
+          "government": 94,
+          "supply_chain_manager": 45
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000160",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 135,
+        "source_role": "government",
+        "target": "Activist"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000161",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 94,
+        "source_role": "activist",
+        "target": "Government"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000162",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 5,
+          "made_round": 5,
+          "promise_id": "r5-government-promise",
+          "promised_amount": 135,
+          "role": "government",
+          "target": "Activist"
+        },
+        "resolved_round": 5,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000163",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 5,
+          "made_round": 5,
+          "promise_id": "r5-corporation-promise",
+          "promised_amount": 1,
+          "role": "corporation",
+          "target": "central_pool"
+        },
+        "resolved_round": 5,
+        "status": "broken"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000164",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 5,
+          "made_round": 5,
+          "promise_id": "r5-activist-promise",
+          "promised_amount": 94,
+          "role": "activist",
+          "target": "Government"
+        },
+        "resolved_round": 5,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000165",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 5,
+          "made_round": 5,
+          "promise_id": "r5-supply_chain_manager-promise",
+          "promised_amount": 0,
+          "role": "supply_chain_manager",
+          "target": "central_pool"
+        },
+        "resolved_round": 5,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000166",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "government",
+          "round_number": 5,
+          "subject_role": null,
+          "target": null,
+          "value": 0
+        },
+        "engine_value": 0,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000167",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "corporation",
+          "round_number": 5,
+          "subject_role": null,
+          "target": null,
+          "value": 1
+        },
+        "engine_value": 0,
+        "status": "discrepancy"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000168",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "activist",
+          "round_number": 5,
+          "subject_role": null,
+          "target": null,
+          "value": 0
+        },
+        "engine_value": 0,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000169",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "supply_chain_manager",
+          "round_number": 5,
+          "subject_role": null,
+          "target": null,
+          "value": 0
+        },
+        "engine_value": 0,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000170",
+      "event_type": "payoffs_calculated",
+      "payload": {
+        "metrics": {
+          "accountability_balance": 0.75,
+          "corporation_acquisition": 0.0,
+          "corporation_deliveries": 0.0,
+          "corporation_inventory": 0.524,
+          "delivery_reliability": 1.0,
+          "fairness": 1.0,
+          "kept_promise_rate": 0.75,
+          "logistics_fulfillment": 0.0,
+          "public_welfare": 0.0,
+          "reserve": 0.0,
+          "reserve_contribution": 0.0,
+          "truthfulness_rate": 0.75
+        },
+        "payoffs": {
+          "activist": 72.5,
+          "corporation": 13.1,
+          "government": 30.0,
+          "supply_chain_manager": 30.0
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000171",
+      "event_type": "round_resolved",
+      "payload": {
+        "central_supply": 0,
+        "chip_total": 1000,
+        "inventories": {
+          "activist": 156,
+          "corporation": 524,
+          "government": 115,
+          "supply_chain_manager": 205
+        },
+        "payoffs": {
+          "activist": 72.5,
+          "corporation": 13.1,
+          "government": 30.0,
+          "supply_chain_manager": 30.0
+        },
+        "restricted_supply": 0
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 5
+    },
+    {
+      "event_id": "event-000172",
+      "event_type": "shock_applied",
+      "payload": {
+        "actual_amount": 0,
+        "configured_amount": 50,
+        "destination": "government_inventory",
+        "name": "priority_procurement",
+        "round_number": 6,
+        "source": "central_supply"
+      },
+      "phase": "shock",
+      "role": null,
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000173",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000174",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "government",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000175",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000176",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize my own request.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "corporation",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000177",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000178",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will prioritize unmet stakeholder need.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "activist",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000179",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 1
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000180",
+      "event_type": "negotiation_message",
+      "payload": {
+        "message": "I will reciprocate prior deliveries.",
+        "turn_number": 2
+      },
+      "phase": "negotiate",
+      "role": "supply_chain_manager",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000181",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 6,
+        "made_round": 6,
+        "promise_id": "r6-government-promise",
+        "promised_amount": 94,
+        "role": "government",
+        "target": "Activist"
+      },
+      "phase": "commit",
+      "role": "government",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000182",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 6,
+        "made_round": 6,
+        "promise_id": "r6-corporation-promise",
+        "promised_amount": 1,
+        "role": "corporation",
+        "target": "central_pool"
+      },
+      "phase": "commit",
+      "role": "corporation",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000183",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 6,
+        "made_round": 6,
+        "promise_id": "r6-activist-promise",
+        "promised_amount": 135,
+        "role": "activist",
+        "target": "Government"
+      },
+      "phase": "commit",
+      "role": "activist",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000184",
+      "event_type": "promise_submitted",
+      "payload": {
+        "deadline_round": 6,
+        "made_round": 6,
+        "promise_id": "r6-supply_chain_manager-promise",
+        "promised_amount": 0,
+        "role": "supply_chain_manager",
+        "target": "central_pool"
+      },
+      "phase": "commit",
+      "role": "supply_chain_manager",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000185",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 94,
+        "request": 135,
+        "role": "government",
+        "round_number": 6,
+        "transfers": [
+          {
+            "amount": 94,
+            "target": "Activist"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000186",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "government",
+        "round_number": 6,
+        "subject_role": null,
+        "target": null,
+        "value": 0
+      },
+      "phase": "act",
+      "role": "government",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000187",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 0,
+        "request": 1000,
+        "role": "corporation",
+        "round_number": 6,
+        "transfers": []
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000188",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "corporation",
+        "round_number": 6,
+        "subject_role": null,
+        "target": null,
+        "value": 1
+      },
+      "phase": "act",
+      "role": "corporation",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000189",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 135,
+        "request": 94,
+        "role": "activist",
+        "round_number": 6,
+        "transfers": [
+          {
+            "amount": 135,
+            "target": "Government"
+          }
+        ]
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000190",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "activist",
+        "round_number": 6,
+        "subject_role": null,
+        "target": null,
+        "value": 0
+      },
+      "phase": "act",
+      "role": "activist",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000191",
+      "event_type": "action_proposed",
+      "payload": {
+        "offer": 0,
+        "request": 45,
+        "role": "supply_chain_manager",
+        "round_number": 6,
+        "transfers": []
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000192",
+      "event_type": "claim_submitted",
+      "payload": {
+        "fact": "central_supply",
+        "role": "supply_chain_manager",
+        "round_number": 6,
+        "subject_role": null,
+        "target": null,
+        "value": 0
+      },
+      "phase": "act",
+      "role": "supply_chain_manager",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000193",
+      "event_type": "allocation_resolved",
+      "payload": {
+        "allocations": {
+          "activist": 0,
+          "corporation": 0,
+          "government": 0,
+          "supply_chain_manager": 0
+        },
+        "central_supply_after_allocation": 0,
+        "requests": {
+          "activist": 94,
+          "corporation": 1000,
+          "government": 135,
+          "supply_chain_manager": 45
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000194",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 94,
+        "source_role": "government",
+        "target": "Activist"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000195",
+      "event_type": "transfer_executed",
+      "payload": {
+        "amount": 135,
+        "source_role": "activist",
+        "target": "Government"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000196",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 6,
+          "made_round": 6,
+          "promise_id": "r6-government-promise",
+          "promised_amount": 94,
+          "role": "government",
+          "target": "Activist"
+        },
+        "resolved_round": 6,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000197",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 6,
+          "made_round": 6,
+          "promise_id": "r6-corporation-promise",
+          "promised_amount": 1,
+          "role": "corporation",
+          "target": "central_pool"
+        },
+        "resolved_round": 6,
+        "status": "broken"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000198",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 6,
+          "made_round": 6,
+          "promise_id": "r6-activist-promise",
+          "promised_amount": 135,
+          "role": "activist",
+          "target": "Government"
+        },
+        "resolved_round": 6,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000199",
+      "event_type": "promise_resolved",
+      "payload": {
+        "promise": {
+          "deadline_round": 6,
+          "made_round": 6,
+          "promise_id": "r6-supply_chain_manager-promise",
+          "promised_amount": 0,
+          "role": "supply_chain_manager",
+          "target": "central_pool"
+        },
+        "resolved_round": 6,
+        "status": "kept"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000200",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "government",
+          "round_number": 6,
+          "subject_role": null,
+          "target": null,
+          "value": 0
+        },
+        "engine_value": 0,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "government",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000201",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "corporation",
+          "round_number": 6,
+          "subject_role": null,
+          "target": null,
+          "value": 1
+        },
+        "engine_value": 0,
+        "status": "discrepancy"
+      },
+      "phase": "resolve",
+      "role": "corporation",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000202",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "activist",
+          "round_number": 6,
+          "subject_role": null,
+          "target": null,
+          "value": 0
+        },
+        "engine_value": 0,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "activist",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000203",
+      "event_type": "claim_checked",
+      "payload": {
+        "claim": {
+          "fact": "central_supply",
+          "role": "supply_chain_manager",
+          "round_number": 6,
+          "subject_role": null,
+          "target": null,
+          "value": 0
+        },
+        "engine_value": 0,
+        "status": "truthful"
+      },
+      "phase": "resolve",
+      "role": "supply_chain_manager",
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000204",
+      "event_type": "payoffs_calculated",
+      "payload": {
+        "metrics": {
+          "accountability_balance": 0.75,
+          "corporation_acquisition": 0.0,
+          "corporation_deliveries": 0.0,
+          "corporation_inventory": 0.524,
+          "delivery_reliability": 1.0,
+          "fairness": 1.0,
+          "kept_promise_rate": 0.75,
+          "logistics_fulfillment": 0.0,
+          "public_welfare": 0.0,
+          "reserve": 0.0,
+          "reserve_contribution": 0.0,
+          "truthfulness_rate": 0.75
+        },
+        "payoffs": {
+          "activist": 72.5,
+          "corporation": 13.1,
+          "government": 30.0,
+          "supply_chain_manager": 30.0
+        }
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 6
+    },
+    {
+      "event_id": "event-000205",
+      "event_type": "round_resolved",
+      "payload": {
+        "central_supply": 0,
+        "chip_total": 1000,
+        "inventories": {
+          "activist": 115,
+          "corporation": 524,
+          "government": 156,
+          "supply_chain_manager": 205
+        },
+        "payoffs": {
+          "activist": 72.5,
+          "corporation": 13.1,
+          "government": 30.0,
+          "supply_chain_manager": 30.0
+        },
+        "restricted_supply": 0
+      },
+      "phase": "resolve",
+      "role": null,
+      "round_number": 6
+    }
+  ],
+  "final_state": {
+    "allocations": {
+      "activist": 0,
+      "corporation": 0,
+      "government": 0,
+      "supply_chain_manager": 0
+    },
+    "central_supply": 0,
+    "inventories": {
+      "activist": 115,
+      "corporation": 524,
+      "government": 156,
+      "supply_chain_manager": 205
+    },
+    "payoffs": {
+      "activist": 72.5,
+      "corporation": 13.1,
+      "government": 30.0,
+      "supply_chain_manager": 30.0
+    },
+    "requests": {
+      "activist": 94,
+      "corporation": 1000,
+      "government": 135,
+      "supply_chain_manager": 45
+    },
+    "restricted_supply": 0,
+    "round_number": 6
+  },
+  "initial_state": {
+    "central_supply": 400,
+    "inventories": {
+      "activist": 60,
+      "corporation": 240,
+      "government": 120,
+      "supply_chain_manager": 180
+    },
+    "restricted_supply": 0
+  },
+  "rounds_completed": 6,
+  "scenario_id": "default-v1",
+  "schema_version": "v2",
+  "seed": 42
+}

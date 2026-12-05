@@ -1,0 +1,236 @@
+{
+  "$defs": {
+    "GamePhase": {
+      "description": "The five ordered phases in each round.",
+      "enum": [
+        "shock",
+        "negotiate",
+        "commit",
+        "act",
+        "resolve"
+      ],
+      "title": "GamePhase",
+      "type": "string"
+    },
+    "GameState": {
+      "additionalProperties": false,
+      "description": "Mutable authoritative game balances and current round.",
+      "properties": {
+        "allocations": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Role"
+          },
+          "title": "Allocations",
+          "type": "object"
+        },
+        "central_supply": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Central Supply",
+          "type": "integer"
+        },
+        "inventories": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Role"
+          },
+          "title": "Inventories",
+          "type": "object"
+        },
+        "payoffs": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Role"
+          },
+          "title": "Payoffs",
+          "type": "object"
+        },
+        "requests": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Role"
+          },
+          "title": "Requests",
+          "type": "object"
+        },
+        "restricted_supply": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Restricted Supply",
+          "type": "integer"
+        },
+        "round_number": {
+          "default": 0,
+          "maximum": 6,
+          "minimum": 0,
+          "title": "Round Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "central_supply",
+        "restricted_supply",
+        "inventories"
+      ],
+      "title": "GameState",
+      "type": "object"
+    },
+    "InitialState": {
+      "additionalProperties": false,
+      "description": "Validated starting buckets for a scenario.",
+      "properties": {
+        "central_supply": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Central Supply",
+          "type": "integer"
+        },
+        "inventories": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Role"
+          },
+          "title": "Inventories",
+          "type": "object"
+        },
+        "restricted_supply": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Restricted Supply",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "central_supply",
+        "restricted_supply",
+        "inventories"
+      ],
+      "title": "InitialState",
+      "type": "object"
+    },
+    "Role": {
+      "description": "Stakeholder roles participating in the simulation.",
+      "enum": [
+        "government",
+        "corporation",
+        "activist",
+        "supply_chain_manager"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "TraceEvent": {
+      "additionalProperties": false,
+      "description": "One deterministically ordered event in a v2 game trace.",
+      "properties": {
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_type": {
+          "minLength": 1,
+          "title": "Event Type",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "phase": {
+          "$ref": "#/$defs/GamePhase"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Role"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "round_number": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Round Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event_id",
+        "round_number",
+        "phase",
+        "event_type"
+      ],
+      "title": "TraceEvent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A completed, portable, versioned M1 game trace.",
+  "properties": {
+    "completed": {
+      "title": "Completed",
+      "type": "boolean"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/TraceEvent"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "final_state": {
+      "$ref": "#/$defs/GameState"
+    },
+    "initial_state": {
+      "$ref": "#/$defs/InitialState"
+    },
+    "rounds_completed": {
+      "maximum": 6,
+      "minimum": 0,
+      "title": "Rounds Completed",
+      "type": "integer"
+    },
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "seed",
+    "scenario_id",
+    "completed",
+    "rounds_completed",
+    "initial_state",
+    "final_state",
+    "events"
+  ],
+  "title": "GameTrace",
+  "type": "object"
+}

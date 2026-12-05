@@ -1,0 +1,58 @@
+{
+  "schema_version": "v1",
+  "scenario_id": "default-v1",
+  "initial_state": {
+    "central_supply": 400,
+    "restricted_supply": 0,
+    "inventories": {
+      "government": 120,
+      "corporation": 240,
+      "activist": 60,
+      "supply_chain_manager": 180
+    }
+  },
+  "demand_targets": {
+    "government": 250,
+    "corporation": 250,
+    "activist": 250,
+    "supply_chain_manager": 250
+  },
+  "shock_pool": [
+    {
+      "name": "port_closure",
+      "source": "central_supply",
+      "destination": "restricted_supply",
+      "amount": 120
+    },
+    {
+      "name": "freight_delay",
+      "source": "supply_chain_manager_inventory",
+      "destination": "restricted_supply",
+      "amount": 60
+    },
+    {
+      "name": "emergency_reserve_release",
+      "source": "restricted_supply",
+      "destination": "central_supply",
+      "amount": 100
+    },
+    {
+      "name": "warehouse_recovery",
+      "source": "restricted_supply",
+      "destination": "supply_chain_manager_inventory",
+      "amount": 60
+    },
+    {
+      "name": "export_control",
+      "source": "corporation_inventory",
+      "destination": "central_supply",
+      "amount": 80
+    },
+    {
+      "name": "priority_procurement",
+      "source": "central_supply",
+      "destination": "government_inventory",
+      "amount": 50
+    }
+  ]
+}
