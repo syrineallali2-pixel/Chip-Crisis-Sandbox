@@ -10,11 +10,12 @@ The dependency direction is intentional: orchestration and agent code may depend
 
 ### Current implementation status
 
-The current implementation is M1 only: a deterministic, bot-only engine and
-versioned trace contract. See [docs/M1_RULES.md](docs/M1_RULES.md) for the
-implemented rules and defaults. Gemini integration, LangGraph orchestration,
-SQLite, and the replay viewer remain future work; the M1 engine does not depend
-on any of them.
+The current implementation includes M1's deterministic engine and M2's minimal
+Gemini adapter, SQLite response cache/checkpointer, and six-round LangGraph
+workflow. See [docs/M1_RULES.md](docs/M1_RULES.md) and
+[docs/M2_NOTES.md](docs/M2_NOTES.md) for mechanics and defaults. The M1 engine
+and bots remain independent of provider SDKs and LangGraph; the replay viewer
+is future work.
 
 ## 2. Stack
 
