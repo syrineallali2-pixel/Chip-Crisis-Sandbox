@@ -1,18 +1,18 @@
 # Chip Crisis Sandbox
 
 Chip Crisis Sandbox is a six-round negotiation simulation with four
-stakeholders: Government, Corporation, Activist, and Supply-chain Manager. M1
-implements a deterministic, bot-only Python engine. The engine is authoritative
-for game state, resource allocation, shocks, promises, claims, payoffs, and
-trace output.
+stakeholders: Government, Corporation, Activist, and Supply-chain Manager.
+M1 implements the deterministic engine; M2 adds Gemini agents and a resumable
+LangGraph runner. The engine remains authoritative for game state, resource
+allocation, shocks, promises, claims, payoffs, and trace output.
 
 ## Project status
 
-M1 is implemented. Its approved mechanics and explicit defaults are documented
-in [docs/M1_RULES.md](docs/M1_RULES.md). The engine and bots use no LLMs,
-LangGraph, databases, external services, or trust formula. Later Gemini,
-orchestration, and viewer components described in the architecture documents
-are not part of M1.
+M1 and the minimal M2 integration are implemented. Approved mechanics and M2
+defaults are documented in [docs/M1_RULES.md](docs/M1_RULES.md) and
+[docs/M2_NOTES.md](docs/M2_NOTES.md). The engine and bots remain independent
+of LLM SDKs and LangGraph; the replay viewer and trust calculation remain
+future work.
 
 The engine exports a versioned v2 trace and JSON Schema. A reproducible
 six-round sample is available at [traces/bot_game_seed_42.json](traces/bot_game_seed_42.json).
@@ -39,7 +39,16 @@ To run a deterministic bot game and write the default seed-42 trace:
 ```
 
 Pass `trace_path` to `run_bot_game(seed=..., trace_path=...)` to choose another
-output path. This is a Python API; M1 does not add a CLI.
+output path.
+
+Set `GEMINI_API_KEY` before starting one LLM game:
+
+```powershell
+.\.venv\Scripts\python.exe -m orchestration.run_llm_game
+```
+
+Reuse the same graph `thread_id` in code to resume a game. `REPLAY_ONLY=1`
+disables live calls and requires cache hits.
 
 ## Project layout
 
@@ -50,7 +59,7 @@ scenarios/       versioned scenario configuration
 traces/          versioned JSON traces and exported trace schema
 docs/            approved M1 game mechanics
 tests/           automated engine, bot, and trace contract tests
-agents/          reserved for future agent integrations
-orchestration/   reserved for future workflow orchestration
+agents/          Gemini adapter, response cache, prompts, and private memory
+orchestration/   six-phase-ordered game workflow and resumable runner
 viewer/          reserved for a future trace replay viewer
 ```

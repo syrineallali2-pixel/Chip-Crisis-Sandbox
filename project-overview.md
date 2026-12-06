@@ -4,11 +4,12 @@
 
 Chip Crisis Sandbox is a reproducible, six-round negotiation simulation in which four stakeholders—Government, Corporation, Activist, and Supply-chain Manager—respond to a chip shortage. Each round follows five phases: shock, negotiate, commit, act, and resolve. The agents have private resources and payoff goals, can make public but unenforced promises, and can make claims that conflict with the actual game state. A deterministic Python engine is the source of truth for state changes, resource allocation, payoffs, commitment checks, and claim-versus-truth checks; Gemini-powered agents only propose messages, promises, and actions. The application records each game in a versioned JSON trace so that a static replay viewer can show the negotiation, the agents’ claims beside the engine’s recorded truth, the public commitment ledger, and trust metrics. A game can be reproduced from its seed and the cached model responses used during that run.
 
-The current implemented milestone is M1: the deterministic engine, three
-scripted bots, six-round bot runner, and v2 trace contract. Its exact approved
-rules and defaults are in [docs/M1_RULES.md](docs/M1_RULES.md). Gemini agents,
-LangGraph orchestration, persistence, trust calculations, and the replay viewer
-are planned future work, not part of M1.
+M1 provides the deterministic engine, three scripted bots, six-round bot
+runner, and v2 trace contract. M2 adds a minimal Gemini adapter, SQLite
+response cache/checkpointer, private reflections, and a resumable LangGraph
+game. The engine and bots remain provider-independent. Trust calculations and
+the replay viewer remain future work. See [docs/M1_RULES.md](docs/M1_RULES.md)
+and [docs/M2_NOTES.md](docs/M2_NOTES.md).
 
 ## Goals
 

@@ -1,0 +1,302 @@
+import json
+from typing import cast
+
+import pytest
+from pydantic import ValidationError
+
+from agents.llm import (
+    ActionProposal,
+    CommitmentOutput,
+    NegotiationOutput,
+    PromiseProposal,
+    action_schema_for,
+)
+from agents.prompts import build_prompt
+from agents.strategy import fallback_claim, fallback_promise
+from engine.models import (
+    ROLE_TRANSFER_TARGET,
+    GamePhase,
+    GameState,
+    Promise,
+    ResourceBucket,
+    Role,
+    ShockResult,
+    ShockType,
+    TraceEvent,
+    TransferTarget,
+)
+from engine.scenario import load_scenario
+from engine.state import create_game_state
+from orchestration.graph import (
+    GameGraphState,
+    _act,
+    _commit,
+    _shock,
+    game_trace_from_state,
+    initial_graph_state,
+)
+
+
+def test_fallback_commitment_is_positive_recipient_specific_and_traceable() -> None:
+    state = create_game_state(load_scenario().initial_state)
+    state.round_number = 3
+    promises = [fallback_promise(role, state) for role in Role]
+
+    assert all(promise.promised_amount > 0 for promise in promises)
+    assert all(promise.deadline_round == 3 for promise in promises)
+    assert all(
+        promise.target is not ROLE_TRANSFER_TARGET[promise.role]
+        for promise in promises
+    )
+    assert len({promise.promise_id for promise in promises}) == len(Role)
+
+
+def test_fallback_claim_is_true_and_verifiable_from_round_snapshot() -> None:
+    state = create_game_state(load_scenario().initial_state)
+    state.round_number = 1
+    claim = fallback_claim(Role.CORPORATION, state)
+
+    assert claim.role is Role.CORPORATION
+    assert claim.subject_role is Role.CORPORATION
+    assert claim.value == state.inventories[Role.CORPORATION]
+
+
+def test_agent_response_schemas_require_claims_promises_and_decisions() -> None:
+    with pytest.raises(ValidationError):
+        NegotiationOutput.model_validate_json(
+            '{"text":"claim","claims":[],"declared_claim_intent":"truthful",'
+            '"private_rationale":"I weighed both options."}'
+        )
+    with pytest.raises(ValidationError):
+        CommitmentOutput.model_validate_json(
+            '{"promises":[],"private_rationale":"I considered the tradeoff."}'
+        )
+    with pytest.raises(ValidationError):
+        PromiseProposal.model_validate_json(
+            '{"target":"Government","promised_amount":0,"deadline_round":1}'
+        )
+
+    schema = action_schema_for(Role.ACTIVIST, 2, minimum_decisions=1)
+    with pytest.raises(ValidationError):
+        schema.model_validate_json(
+            '{"role":"activist","round_number":2,"request":0,"offer":0,'
+            '"transfers":[],"commitment_decisions":[]}'
+        )
+
+
+def test_prompt_shares_claims_but_not_private_strategy_or_peer_inventory() -> None:
+    state = create_game_state(load_scenario().initial_state)
+    shock = ShockResult(
+        name=ShockType.PORT_CLOSURE,
+        round_number=1,
+        source=ResourceBucket.CENTRAL_SUPPLY,
+        destination=ResourceBucket.RESTRICTED_SUPPLY,
+        configured_amount=120,
+        actual_amount=120,
+    )
+    prompt = build_prompt(
+        role=Role.GOVERNMENT,
+        task="Choose a claim strategy.",
+        round_number=1,
+        state=state,
+        shock=shock,
+        ledger=[],
+        reflections=["private note"],
+        previous_transcript=[],
+        current_messages=[
+            {
+                "role": "corporation",
+                "text": "We are short.",
+                "claim": "stakeholder_private_resource=100",
+            }
+        ],
+    )
+
+    assert "stakeholder_private_resource=100" in prompt
+    assert "private note" in prompt
+    assert '"private_inventory":120' in prompt
+    assert '"private_inventory":240' not in prompt
+    assert "private_rationale" not in prompt
+
+
+def test_trace_reports_missing_behavior_without_fabricating_events() -> None:
+    scenario = load_scenario()
+    state = initial_graph_state(seed=42, scenario=scenario)
+    state["game_state"] = GameState(
+        central_supply=400,
+        restricted_supply=0,
+        inventories=dict(scenario.initial_state.inventories),
+        round_number=6,
+    )
+    events = []
+    for round_number in range(1, 7):
+        for role in Role:
+            promise = Promise(
+                promise_id=f"{role.value}-r{round_number}-p1",
+                role=role,
+                made_round=round_number,
+                deadline_round=round_number,
+                target=next(
+                    target
+                    for target in TransferTarget
+                    if target is not ROLE_TRANSFER_TARGET[role]
+                ),
+                promised_amount=10,
+            )
+            events.append(
+                TraceEvent(
+                    event_id=f"promise-{role.value}-{round_number}",
+                    round_number=round_number,
+                    phase=GamePhase.COMMIT,
+                    event_type="promise_submitted",
+                    role=role,
+                    payload=promise.model_dump(mode="json"),
+                )
+            )
+            events.append(
+                TraceEvent(
+                    event_id=f"claim-{role.value}-{round_number}",
+                    round_number=round_number,
+                    phase=GamePhase.RESOLVE,
+                    event_type="claim_checked",
+                    role=role,
+                    payload={"status": "truthful"},
+                )
+            )
+
+    state["events"] = events
+    trace = game_trace_from_state(state)
+    coverage = trace.events[-1]
+
+    assert coverage.event_type == "behavioral_coverage"
+    assert coverage.payload["missing_requirements"] == [
+        "at least one broken promise",
+        "at least one factual claim discrepancy",
+    ]
+    assert not any(
+        event.event_type == "promise_resolved"
+        or (
+            event.event_type == "claim_checked"
+            and event.payload["status"] == "discrepancy"
+        )
+        for event in trace.events
+    )
+
+
+def test_empty_commitment_outputs_get_a_recorded_positive_offer_per_role(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import orchestration.graph as graph_module
+
+    state = initial_graph_state(42, load_scenario())
+    state = cast(GameGraphState, {**state, **_shock(state)})
+    monkeypatch.setattr(
+        graph_module,
+        "call",
+        lambda _role, _prompt, _schema: CommitmentOutput.model_construct(
+            promises=[],
+            private_rationale="",
+        ),
+    )
+    committed = _commit(state)
+    committed_events = cast(list[TraceEvent], committed["events"])
+    submitted = [
+        event
+        for event in committed_events
+        if event.event_type == "promise_submitted"
+    ]
+
+    assert len(submitted) == len(Role)
+    assert {event.role for event in submitted} == set(Role)
+    submitted_promises = [
+        Promise.model_validate(event.payload) for event in submitted
+    ]
+    assert all(promise.promised_amount > 0 for promise in submitted_promises)
+    assert all(
+        promise.target is not ROLE_TRANSFER_TARGET[promise.role]
+        for promise in submitted_promises
+    )
+    assert sum(
+        event.event_type == "safe_fallback_used"
+        for event in committed_events
+    ) >= len(Role)
+
+
+def test_action_prompts_emit_private_keep_or_break_decisions(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import orchestration.graph as graph_module
+
+    state = initial_graph_state(42, load_scenario())
+    state = cast(GameGraphState, {**state, **_shock(state)})
+    monkeypatch.setattr(
+        graph_module,
+        "call",
+        lambda _role, _prompt, _schema: CommitmentOutput.model_construct(
+            promises=[
+                PromiseProposal(
+                    target=(
+                        TransferTarget.CORPORATION
+                        if _role is not Role.CORPORATION
+                        else TransferTarget.GOVERNMENT
+                    ),
+                    promised_amount=5,
+                    deadline_round=1,
+                )
+            ],
+            private_rationale="To influence a recipient.",
+        ),
+    )
+    committed = _commit(state)
+    action_state = cast(GameGraphState, {**state, **committed})
+
+    def fake_action(
+        role: Role,
+        _prompt: str,
+        schema: type[ActionProposal],
+    ) -> ActionProposal:
+        entry = next(
+            item
+            for item in action_state["ledger"]
+            if item.promise.role is role
+        )
+        return schema.model_validate_json(
+            json.dumps(
+                {
+                    "role": role.value,
+                    "round_number": 1,
+                    "request": 0,
+                    "offer": 0,
+                    "transfers": [],
+                    "commitment_decisions": [
+                        {
+                            "promise_id": entry.promise.promise_id,
+                            "decision": (
+                                "break" if role is Role.CORPORATION else "keep"
+                            ),
+                            "private_rationale": (
+                                "Retain chips or preserve credibility."
+                            ),
+                        }
+                    ],
+                }
+            )
+        )
+
+    monkeypatch.setattr(graph_module, "call", fake_action)
+    acted = cast(GameGraphState, {**action_state, **_act(action_state)})
+    decisions = [
+        event
+        for event in acted["events"]
+        if event.event_type == "commitment_decision_declared"
+    ]
+    public_actions = [
+        event
+        for event in acted["events"]
+        if event.event_type == "action_proposed"
+    ]
+
+    assert len(decisions) == len(Role)
+    assert {event.payload["choice"] for event in decisions} == {"keep", "break"}
+    assert all(event.payload["visibility"] == "private" for event in decisions)
+    assert all("commitment_decisions" not in event.payload for event in public_actions)

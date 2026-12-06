@@ -1,0 +1,8 @@
+{
+  "role_models": {
+    "government": "gemini-3.5-flash-lite",
+    "corporation": "gemini-3.5-flash-lite",
+    "activist": "gemini-3.5-flash-lite",
+    "supply_chain_manager": "gemini-3.5-flash-lite"
+  }
+}
