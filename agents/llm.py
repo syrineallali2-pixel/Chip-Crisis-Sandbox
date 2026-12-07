@@ -18,7 +18,9 @@ from pydantic import BaseModel, Field, ValidationError, create_model
 
 from agents.cache import (
     CacheMissError,
+    CacheMode,
     cache_key,
+    current_cache_mode,
     get_response,
     replay_only,
     store_response,
@@ -124,6 +126,11 @@ def _role_models() -> dict[Role, str]:
     if set(role_models) != {role.value for role in Role}:
         raise ValueError("role_models must define exactly the four stakeholder roles")
     return models
+
+
+def model_configuration() -> dict[str, str]:
+    """Return the configured Gemini model name for each stakeholder role."""
+    return {role.value: model for role, model in _role_models().items()}
 
 
 _client: genai.Client | None = None
@@ -295,6 +302,7 @@ def _get_client(api_key: str) -> genai.Client:
 def call[T: BaseModel](role: Role, prompt: str, schema: type[T]) -> T:
     """Return one validated response, retrying invalid JSON and bounded 429s."""
     rate_limit_retries = 0
+    cache_mode: CacheMode = current_cache_mode()
     model = _role_models()[role]
     base_params: dict[str, object] = {
         "max_output_tokens": MAX_OUTPUT_TOKENS,
@@ -305,9 +313,18 @@ def call[T: BaseModel](role: Role, prompt: str, schema: type[T]) -> T:
     for attempt in range(2):
         params = {**base_params, "attempt": attempt}
         key = cache_key(model, prompt, schema.__name__, params)
-        raw_response = get_response(key)
+        raw_response = (
+            get_response(key)
+            if cache_mode == "reuse"
+            else None
+        )
         if raw_response is None:
             if replay_only():
+                if cache_mode == "bypass":
+                    raise RuntimeError(
+                        "cache_mode='bypass' requires live Gemini calls, "
+                        "but REPLAY_ONLY is enabled"
+                    )
                 raise CacheMissError(
                     f"no cached response for {schema.__name__} in replay-only mode"
                 )
@@ -337,7 +354,8 @@ def call[T: BaseModel](role: Role, prompt: str, schema: type[T]) -> T:
                 else:
                     break
             raw_response = response.text or ""
-            store_response(key, raw_response)
+            if cache_mode == "reuse":
+                store_response(key, raw_response)
         else:
             _increment_stat("cache_hits")
 

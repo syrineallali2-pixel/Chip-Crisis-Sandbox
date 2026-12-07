@@ -209,13 +209,22 @@ def test_empty_commitment_outputs_get_a_recorded_positive_offer_per_role(
     assert len(submitted) == len(Role)
     assert {event.role for event in submitted} == set(Role)
     submitted_promises = [
-        Promise.model_validate(event.payload) for event in submitted
+        Promise.model_validate_json(json.dumps(event.payload))
+        for event in submitted
     ]
+    assert {promise.role for promise in submitted_promises} == set(Role)
     assert all(promise.promised_amount > 0 for promise in submitted_promises)
     assert all(
         promise.target is not ROLE_TRANSFER_TARGET[promise.role]
         for promise in submitted_promises
     )
+    fallback_strategies = [
+        event
+        for event in committed_events
+        if event.event_type == "promise_strategy_declared"
+    ]
+    assert len(fallback_strategies) == len(Role)
+    assert all(event.payload["fallback"] is True for event in fallback_strategies)
     assert sum(
         event.event_type == "safe_fallback_used"
         for event in committed_events

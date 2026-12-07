@@ -4,13 +4,39 @@ import hashlib
 import json
 import os
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar, Token
 from pathlib import Path
+from typing import Literal
 
 CACHE_PATH = Path(__file__).resolve().parents[1] / "data" / "cache.sqlite"
+CacheMode = Literal["reuse", "bypass"]
+_cache_mode: ContextVar[CacheMode] = ContextVar(
+    "response_cache_mode",
+    default="reuse",
+)
 
 
 class CacheMissError(RuntimeError):
     """Raised when replay-only mode cannot find a cached response."""
+
+
+@contextmanager
+def using_cache_mode(mode: CacheMode) -> Iterator[None]:
+    """Set the response-cache policy for calls in the current execution context."""
+    if mode not in {"reuse", "bypass"}:
+        raise ValueError(f"unsupported response cache mode: {mode}")
+    token: Token[CacheMode] = _cache_mode.set(mode)
+    try:
+        yield
+    finally:
+        _cache_mode.reset(token)
+
+
+def current_cache_mode() -> CacheMode:
+    """Return the response-cache policy for the current execution context."""
+    return _cache_mode.get()
 
 
 def cache_key(
