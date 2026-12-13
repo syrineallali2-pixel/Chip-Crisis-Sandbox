@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3ead5"><title>Chip Crisis Sandbox — Table Talk</title>
+  <link rel="stylesheet" href="style.css?v=20261210-scene4">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Chip Crisis Sandbox home"><span class="chip-mark">▦</span> CHIP CRISIS <i>SANDBOX</i></a>
+      <div class="round-title"><span id="round-label">READY TO PLAY</span><small id="event-count">0 / 0 EVENTS</small></div>
+      <button class="sound-toggle" id="sound-toggle" aria-pressed="false">♪ <span>SOUND OFF</span></button>
+    </header>
+    <nav class="round-track" id="round-track" aria-label="Simulation rounds"></nav>
+    <div class="phase-track" id="phase-track" aria-label="Round phase"></div>
+    <div class="alert-slot" aria-live="polite"><div id="alert" class="alert"></div></div>
+    <section class="room" id="room" aria-label="Negotiation table scene">
+      <div class="window window-one" aria-hidden="true"></div><div class="window window-two" aria-hidden="true"></div>
+      <div class="plant plant-left">✿</div><div class="plant plant-right">✿</div>
+      <div class="rug"></div>
+      <div class="table"><div class="table-top"><span class="grain"></span><div class="chips-pile" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><span class="paper-note">✎</span></div><div class="table-apron"></div><div class="leg leg-left"></div><div class="leg leg-right"></div></div>
+      <svg class="transfer-line" id="transfer-line" viewBox="0 0 800 350" aria-hidden="true"><path id="transfer-path" d=""></path></svg>
+      <div class="players" id="players"></div>
+      <div class="speech" id="speech" hidden><span class="speech-speaker"></span><p></p></div>
+      <div class="event-toast" id="event-toast" hidden></div>
+      <div class="chapter" id="chapter" hidden></div>
+      <div class="scene-caption" id="scene-caption">Four stakeholders. One table. Questionable promises.</div>
+    </section>
+    <details class="conversation" id="conversation">
+      <summary>CONVERSATION LOG <span id="conversation-count">0 messages</span></summary>
+      <ol id="conversation-list" aria-live="polite"></ol>
+    </details>
+    <section class="control-dock" aria-label="Playback controls">
+      <button class="round-button new-game" id="new-game-button">✦ NEW GAME</button>
+      <button class="round-button" id="start-button"><span>▶</span> START GAME</button>
+      <button class="icon-button" id="play-button" aria-label="Play" disabled>▶</button>
+      <button class="icon-button" id="step-button" aria-label="Next event" disabled>›</button>
+      <input id="scrubber" type="range" min="0" max="0" value="0" aria-label="Scrub through simulation" disabled>
+      <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      <label class="load-button">OPEN TRACE<input id="trace-file" type="file" accept="application/json,.json"></label>
+    </section>
+    <div class="live-status" id="live-status" aria-live="polite" hidden></div>
+    <footer class="footer-note"><span id="event-description">Load a completed trace to watch the negotiation.</span><span>EVENTS FROM THE ENGINE · IN ORDER</span></footer>
+    <section class="ending" id="ending" hidden></section>
+  </main>
+  <script src="app.js?v=20261210-scene3" defer></script>
+</body></html>
