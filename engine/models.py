@@ -269,6 +269,9 @@ class LedgerEntry(StrictModel):
     promise: Promise
     status: PromiseStatus = PromiseStatus.UNRESOLVED
     resolved_round: int | None = Field(default=None, ge=1, le=6)
+    resolution_reason: Literal[
+        "fulfilled", "deliberate_breach", "unfulfilled_by_deadline"
+    ] | None = None
 
 
 class Claim(StrictModel):

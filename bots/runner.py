@@ -13,7 +13,11 @@ from bots.strategies import (
 from engine.actions import validate_action_set
 from engine.allocation import allocate_pro_rata, credit_allocations
 from engine.claims import ClaimFactKey, verify_claims
-from engine.commitments import add_promises, update_promise_ledger
+from engine.commitments import (
+    add_promises,
+    promise_resolved_payload,
+    update_promise_ledger,
+)
 from engine.models import (
     ROLE_TRANSFER_TARGET,
     Action,
@@ -299,7 +303,12 @@ def run_bot_game(seed: int, trace_path: Path | None = None) -> GameTrace:
                 round_number,
                 GamePhase.RESOLVE,
                 "promise_resolved",
-                entry.model_dump(mode="json"),
+                promise_resolved_payload(
+                    entry,
+                    transfers_by_round,
+                    ledger=ledger,
+                    current_round=round_number,
+                ),
                 entry.promise.role,
             )
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f3ead5"><title>Chip Crisis Sandbox — Table Talk</title>
-  <link rel="stylesheet" href="style.css?v=20261210-scene4">
+  <link rel="stylesheet" href="style.css?v=20261214-verdicts1">
 </head>
 <body>
   <main class="game-shell">
@@ -31,6 +31,32 @@
       <summary>CONVERSATION LOG <span id="conversation-count">0 messages</span></summary>
       <ol id="conversation-list" aria-live="polite"></ol>
     </details>
+    <section class="verdicts" id="verdicts" aria-label="Engine verdicts">
+      <div class="verdicts-header">
+        <h2>ENGINE VERDICTS</h2>
+        <span class="verdicts-summary" id="verdicts-summary">0 verdicts</span>
+      </div>
+      <div class="verdicts-grid">
+        <details class="verdict-group" id="claim-checks-group" open>
+          <summary>
+            <span>CLAIM CHECKS</span>
+            <span class="verdict-count" id="claim-checks-count">0 checked</span>
+          </summary>
+          <div class="verdict-list" id="claim-checks-list" aria-live="polite">
+            <p class="verdict-empty">No claim checks recorded at this playback position yet.</p>
+          </div>
+        </details>
+        <details class="verdict-group" id="promise-outcomes-group" open>
+          <summary>
+            <span>PROMISE OUTCOMES</span>
+            <span class="verdict-count" id="promise-outcomes-count">0 resolved</span>
+          </summary>
+          <div class="verdict-list" id="promise-outcomes-list" aria-live="polite">
+            <p class="verdict-empty">No promise outcomes recorded at this playback position yet.</p>
+          </div>
+        </details>
+      </div>
+    </section>
     <section class="control-dock" aria-label="Playback controls">
       <button class="round-button new-game" id="new-game-button">✦ NEW GAME</button>
       <button class="round-button" id="start-button"><span>▶</span> START GAME</button>
@@ -44,5 +70,6 @@
     <footer class="footer-note"><span id="event-description">Load a completed trace to watch the negotiation.</span><span>EVENTS FROM THE ENGINE · IN ORDER</span></footer>
     <section class="ending" id="ending" hidden></section>
   </main>
-  <script src="app.js?v=20261210-scene3" defer></script>
+  <script src="verdicts.js?v=20261214-verdicts1" defer></script>
+  <script src="app.js?v=20261214-verdicts1" defer></script>
 </body></html>

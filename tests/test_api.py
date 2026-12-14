@@ -93,6 +93,62 @@ def test_api_strips_nested_private_action_decisions() -> None:
     assert result["payload"] == {"request": 10}
 
 
+def test_api_preserves_public_verdict_payloads() -> None:
+    claim_event = TraceEvent(
+        event_id="event-4",
+        round_number=1,
+        phase=GamePhase.RESOLVE,
+        event_type="claim_checked",
+        role=Role.CORPORATION,
+        payload={
+            "claim": {
+                "role": "corporation",
+                "round_number": 1,
+                "fact": "central_supply",
+                "value": 399,
+                "subject_role": None,
+                "target": None,
+            },
+            "status": "discrepancy",
+            "engine_value": 400,
+            "false_claim_intent": "intentional",
+            "claim_submission_event_id": "event-2",
+        },
+    )
+    promise_event = TraceEvent(
+        event_id="event-5",
+        round_number=1,
+        phase=GamePhase.RESOLVE,
+        event_type="promise_resolved",
+        role=Role.GOVERNMENT,
+        payload={
+            "promise": {
+                "promise_id": "government-r1-p1",
+                "role": "government",
+                "made_round": 1,
+                "deadline_round": 1,
+                "target": "Activist",
+                "promised_amount": 120,
+            },
+            "status": "broken",
+            "resolved_round": 1,
+            "resolution_reason": "unfulfilled_by_deadline",
+            "delivered_amount": 60,
+            "shortfall_amount": 60,
+        },
+    )
+
+    claim_result = api._client_event(claim_event)
+    promise_result = api._client_event(promise_event)
+
+    assert claim_result is not None
+    assert claim_result["payload"]["engine_value"] == 400
+    assert claim_result["payload"]["claim_submission_event_id"] == "event-2"
+    assert promise_result is not None
+    assert promise_result["payload"]["delivered_amount"] == 60
+    assert promise_result["payload"]["shortfall_amount"] == 60
+
+
 def test_event_append_reports_real_round_phase_and_agent_progress() -> None:
     run_id = "web-progress-test"
     api._games[run_id] = {"events": [], "updated_at": 0}

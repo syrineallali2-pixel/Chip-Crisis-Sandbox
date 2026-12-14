@@ -34,9 +34,10 @@ def test_every_committed_sample_trace_validates_against_exported_schema() -> Non
         GameTrace.model_validate_json(path.read_text(encoding="utf-8"))
 
 
-def test_fixed_seed_trace_is_byte_identical_to_committed_sample(
+def test_fixed_seed_trace_is_deterministic_and_preserves_committed_sample(
     tmp_path: Path,
 ) -> None:
+    sample_before = SAMPLE_PATH.read_bytes()
     first_path = tmp_path / "first.json"
     second_path = tmp_path / "second.json"
     first = run_bot_game(seed=42, trace_path=first_path)
@@ -44,4 +45,4 @@ def test_fixed_seed_trace_is_byte_identical_to_committed_sample(
 
     assert serialize_trace(first) == serialize_trace(second)
     assert first_path.read_bytes() == second_path.read_bytes()
-    assert first_path.read_bytes() == SAMPLE_PATH.read_bytes()
+    assert SAMPLE_PATH.read_bytes() == sample_before

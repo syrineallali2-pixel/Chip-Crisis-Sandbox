@@ -114,16 +114,21 @@ The shock is not applied a second time during resolve.
 
 A promise contains a deterministic ID, author role, made round, inclusive
 deadline round, target enum, and promised integer amount (0–1,000). A target
-cannot be the author's own role. A promise can be fulfilled by the author's
-executed transfers to its target, summed from its made round through the
-deadline. For `central_pool`, only transfers into the central pool count.
+cannot be the author's own role. The author's executed transfers to its target
+are allocated across eligible promises from their made round through their
+inclusive deadlines. Each transferred chip can count toward at most one
+promise. When multiple promises compete for a transfer, earlier deadlines are
+prioritized, then earlier made rounds, then ledger order. For `central_pool`,
+only transfers into the central pool count.
 
 - A promise is **kept** as soon as cumulative matching transfers are at least
   the promised amount.
 - If the inclusive deadline is reached first, it is **broken**.
 - There is no tolerance, partial status, reservation, or enforcement.
-- **Default chosen:** the same executed transfer may count toward more than one
-  promise. Promises do not reserve chips.
+- **Default chosen:** partial transfers are applied once to the eligible
+  promise with the earliest deadline, then to the next eligible promise.
+  Promises do not reserve chips; transfers not assigned to a promise remain
+  available for other game effects and cannot be counted again.
 - Promises with a future deadline remain unresolved. All bot promises use the
   current round as their deadline.
 
@@ -357,9 +362,10 @@ These defaults resolve implementation gaps without changing approved decisions:
    chips.
 4. Positive self-transfers are invalid. Zero-amount actions and promises are
    valid; zero promises are kept without moving chips.
-5. Promises are resolved early once their cumulative transfer target is met;
-   otherwise they break at the inclusive deadline. A transfer can count for
-   multiple promises because promises do not reserve chips.
+5. Promises are resolved early once their allocated transfers meet the target;
+   otherwise they break at the inclusive deadline. Each executed transfer chip
+   can satisfy at most one promise; outstanding transfers prioritize earlier
+   promise deadlines, then earlier made rounds, then ledger order.
 6. Payoffs are round-local. `K` and `Q` use promises resolved in the current
    resolve phase; `H` uses this round's claims. Empty `K`/`Q`/`H` denominators
    use the approved neutral value of 0.5.

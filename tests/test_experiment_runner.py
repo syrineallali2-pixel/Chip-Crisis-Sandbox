@@ -31,8 +31,10 @@ class FakeGraph:
         return cast(str, configurable["thread_id"])
 
     def get_state(self, config: dict[str, object]) -> SimpleNamespace:
+        values = self.checkpoints.get(self._thread_id(config), {})
         return SimpleNamespace(
-            values=self.checkpoints.get(self._thread_id(config), {})
+            values=values,
+            next=("negotiate",) if values else (),
         )
 
     def invoke(
@@ -56,7 +58,7 @@ class FakeGraph:
 class FakeSaver:
     @staticmethod
     def from_conn_string(_: str) -> object:
-        return nullcontext(object())
+        return nullcontext(SimpleNamespace(serde=None))
 
 
 def _trace(seed: int) -> GameTrace:
@@ -104,6 +106,7 @@ def _configure_runner(
 def test_fresh_run_uses_unique_thread_and_initial_state(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     checkpoints: dict[str, dict[str, object]] = {}
     graph = FakeGraph(checkpoints)
@@ -130,6 +133,14 @@ def test_fresh_run_uses_unique_thread_and_initial_state(
     assert metadata.payload["models"] == {
         role.value: "test-model" for role in Role
     }
+    output = capsys.readouterr().out
+    assert "experiment starting run_id=m3-run-01 seed=42" in output
+    assert "checkpoint loading started" in output
+    assert "checkpoint loading completed status=not found" in output
+    assert "starting fresh experiment" in output
+    assert "game completed rounds=6" in output
+    assert "trace written path=" in output
+    assert all(line[:4].isdigit() and "T" in line for line in output.splitlines())
 
 
 def test_completed_checkpoint_is_not_restarted_or_resumed(
@@ -220,6 +231,21 @@ def test_trace_paths_are_unique_and_existing_trace_is_preserved(
     with pytest.raises(FileExistsError):
         runner._write_trace_exclusively(_trace(42), first)
     assert first.read_bytes() == b"existing experiment"
+
+
+def test_checkpoint_serializer_restores_explicit_project_model_types(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    serializer = runner._checkpoint_serializer()
+    initial_state = load_scenario().initial_state
+    serialized = serializer.dumps_typed(initial_state)
+
+    with caplog.at_level("WARNING"):
+        restored = serializer.loads_typed(serialized)
+
+    assert restored == initial_state
+    assert type(restored) is type(initial_state)
+    assert "unregistered type" not in caplog.text
 
 
 def test_bypass_ignores_and_does_not_replace_cached_response(
