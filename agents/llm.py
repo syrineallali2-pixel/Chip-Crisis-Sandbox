@@ -1,16 +1,19 @@
 """Single structured-output Gemini adapter with caching and safe fallbacks."""
 
 import json
+import logging
 import os
 import re
 import threading
 import time
 from collections.abc import Callable
+from contextvars import ContextVar, Token
 from email.utils import parsedate_to_datetime
 from functools import lru_cache, partial
 from pathlib import Path
 from typing import Literal
 
+import httpx
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -33,23 +36,66 @@ from engine.models import (
     Transfer,
     TransferTarget,
 )
+from orchestration.progress import log_progress
 
 MODEL_CONFIG_PATH = Path(__file__).resolve().parents[1] / "scenarios" / "models.json"
 MAX_OUTPUT_TOKENS = 400
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MIN_REQUEST_INTERVAL_SECONDS = 5.0
-MAX_429_RETRIES = 3
 FALLBACK_RETRY_DELAY_SECONDS = 5.0
+GEMINI_HTTP_TIMEOUT_MS = 90_000
+GEMINI_HTTP_RETRY_ATTEMPTS = 3
+GEMINI_HTTP_RETRY_INITIAL_DELAY_SECONDS = 2.0
+GEMINI_HTTP_RETRY_MAX_DELAY_SECONDS = 8.0
+GEMINI_HTTP_RETRYABLE_STATUS_CODES = (408, 429, 500, 502, 503, 504, 529)
+_SDK_RETRY_LOGGER = logging.getLogger("google_genai._api_client")
+_SDK_RETRY_LOG_PATTERN = re.compile(
+    r"^Retrying \S+ in (?P<delay>\d+(?:\.\d+)?) seconds as it raised "
+    r"(?P<exception>[A-Za-z_][A-Za-z0-9_.]*)"
+)
+_sdk_retry_count: ContextVar[int | None] = ContextVar(
+    "gemini_sdk_retry_count",
+    default=None,
+)
+_sdk_request_role: ContextVar[Role | None] = ContextVar(
+    "gemini_sdk_request_role",
+    default=None,
+)
 load_dotenv(PROJECT_ROOT / ".env")
 
 
 class NegotiationOutput(StrictModel):
     """One public negotiation message and its structured claims."""
 
-    text: str = Field(default="", max_length=280)
-    claims: list[Claim] = Field(min_length=1, max_length=1)
-    declared_claim_intent: Literal["truthful", "misrepresent"]
-    private_rationale: str = Field(min_length=1, max_length=240)
+    text: str = Field(
+        default="",
+        max_length=280,
+        description=(
+            "Short public negotiation message; do not include private reasoning."
+        ),
+    )
+    recipient: Role | None = Field(
+        default=None,
+        description=(
+            "Stakeholder role being addressed directly, or null for a message "
+            "to the whole table."
+        ),
+    )
+    claims: list[Claim] = Field(
+        min_length=0,
+        max_length=1,
+        description=(
+            "Zero or one verifiable numeric claim object, grounded in public text."
+        ),
+    )
+    declared_claim_intent: Literal["truthful", "misrepresent"] = Field(
+        description="Private choice to state the true value or a false value.",
+    )
+    private_rationale: str = Field(
+        min_length=1,
+        max_length=240,
+        description="Private brief reason for the claim choice; not public text.",
+    )
 
 
 class PromiseProposal(StrictModel):
@@ -139,6 +185,48 @@ _api_calls = 0
 _cache_hits = 0
 _fallbacks = 0
 _stats_lock = threading.Lock()
+
+
+class _SanitizedRetryLogHandler(logging.Handler):
+    """Report SDK retry schedules without forwarding error or request details."""
+
+    def emit(self, record: logging.LogRecord) -> None:
+        retry_count = _sdk_retry_count.get()
+        if retry_count is None:
+            return
+        match = _SDK_RETRY_LOG_PATTERN.match(record.getMessage())
+        if match is None:
+            return
+        retry_count += 1
+        _sdk_retry_count.set(retry_count)
+        detail = record.getMessage()[match.end() :]
+        status_match = re.search(
+            r"\b(408|429|500|502|503|504|529)\b",
+            detail,
+        )
+        status = (
+            f" http_status={status_match.group(1)}"
+            if status_match is not None
+            else ""
+        )
+        role = _sdk_request_role.get()
+        log_progress(
+            "Gemini retry scheduled "
+            f"retry={retry_count}/{GEMINI_HTTP_RETRY_ATTEMPTS - 1} "
+            f"delay={match.group('delay')}s "
+            f"exception={match.group('exception')}{status}",
+            role=None if role is None else role.value,
+        )
+
+
+def _configure_sdk_retry_logging() -> None:
+    if not any(
+        isinstance(handler, _SanitizedRetryLogHandler)
+        for handler in _SDK_RETRY_LOGGER.handlers
+    ):
+        _SDK_RETRY_LOGGER.addHandler(_SanitizedRetryLogHandler())
+    _SDK_RETRY_LOGGER.setLevel(logging.INFO)
+    _SDK_RETRY_LOGGER.propagate = False
 
 
 def _is_resource_exhausted(error: Exception) -> bool:
@@ -289,10 +377,21 @@ def record_fallback() -> None:
 def _get_client(api_key: str) -> genai.Client:
     global _client, _client_key
     if _client is None or _client_key != api_key:
+        _configure_sdk_retry_logging()
         _client = genai.Client(
             api_key=api_key,
             http_options=types.HttpOptions(
-                retry_options=types.HttpRetryOptions(attempts=1),
+                timeout=GEMINI_HTTP_TIMEOUT_MS,
+                retry_options=types.HttpRetryOptions(
+                    attempts=GEMINI_HTTP_RETRY_ATTEMPTS,
+                    initial_delay=GEMINI_HTTP_RETRY_INITIAL_DELAY_SECONDS,
+                    max_delay=GEMINI_HTTP_RETRY_MAX_DELAY_SECONDS,
+                    exp_base=2.0,
+                    jitter=1.0,
+                    http_status_codes=list(
+                        GEMINI_HTTP_RETRYABLE_STATUS_CODES
+                    ),
+                ),
             ),
         )
         _client_key = api_key
@@ -300,8 +399,7 @@ def _get_client(api_key: str) -> genai.Client:
 
 
 def call[T: BaseModel](role: Role, prompt: str, schema: type[T]) -> T:
-    """Return one validated response, retrying invalid JSON and bounded 429s."""
-    rate_limit_retries = 0
+    """Return one validated response, leaving transient HTTP retries to the SDK."""
     cache_mode: CacheMode = current_cache_mode()
     model = _role_models()[role]
     base_params: dict[str, object] = {
@@ -332,27 +430,16 @@ def call[T: BaseModel](role: Role, prompt: str, schema: type[T]) -> T:
             if not api_key:
                 raise RuntimeError("GEMINI_API_KEY is required for live Gemini calls")
             client = _get_client(api_key)
-            while True:
-                try:
-                    response = _rate_limiter.request(
-                        partial(
-                            _generate_content,
-                            client,
-                            model,
-                            prompt,
-                            schema,
-                        ),
-                        retry_index=rate_limit_retries,
-                    )
-                except Exception as error:
-                    if (
-                        not _is_resource_exhausted(error)
-                        or rate_limit_retries >= MAX_429_RETRIES
-                    ):
-                        raise
-                    rate_limit_retries += 1
-                else:
-                    break
+            response = _rate_limiter.request(
+                partial(
+                    _generate_content,
+                    client,
+                    role,
+                    model,
+                    prompt,
+                    schema,
+                ),
+            )
             raw_response = response.text or ""
             if cache_mode == "reuse":
                 store_response(key, raw_response)
@@ -360,31 +447,136 @@ def call[T: BaseModel](role: Role, prompt: str, schema: type[T]) -> T:
             _increment_stat("cache_hits")
 
         try:
-            return schema.model_validate_json(raw_response)
-        except ValidationError:
+            return _parse_structured_response(raw_response, schema)
+        except ValidationError as error:
+            error_shapes = [
+                f"{'.'.join(str(part) for part in item['loc']) or '<root>'}:"
+                f"{item['type']}"
+                for item in error.errors(include_input=False)
+            ]
+            log_progress(
+                "LLM response validation failed "
+                f"schema={schema.__name__} attempt={attempt + 1}/2 "
+                f"errors={','.join(error_shapes)}",
+                role=role.value,
+            )
             if attempt == 1:
                 _increment_stat("fallbacks")
+                log_progress(
+                    f"LLM response fallback selected schema={schema.__name__}",
+                    role=role.value,
+                )
                 return _fallback_output(schema)
 
     raise AssertionError("unreachable structured-output retry state")
 
 
+def _parse_structured_response[T: BaseModel](
+    raw_response: str,
+    schema: type[T],
+) -> T:
+    """Validate JSON strictly, with limited recovery for formatting variants."""
+    try:
+        return schema.model_validate_json(raw_response)
+    except ValidationError as original_error:
+        candidate = raw_response.strip().lstrip("\ufeff")
+        fence_match = re.fullmatch(
+            r"```(?:json)?\s*(.*?)\s*```",
+            candidate,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+        if fence_match is not None:
+            candidate = fence_match.group(1).strip()
+        else:
+            object_start = candidate.find("{")
+            if object_start >= 0:
+                object_text = candidate[object_start:]
+                try:
+                    value, decoded_length = json.JSONDecoder().raw_decode(object_text)
+                except json.JSONDecodeError:
+                    pass
+                else:
+                    has_surrounding_text = (
+                        object_start > 0
+                        or object_text[decoded_length:].strip() != ""
+                    )
+                    if has_surrounding_text:
+                        candidate = json.dumps(value, separators=(",", ":"))
+
+        if candidate == raw_response:
+            raise original_error
+
+        try:
+            payload = json.loads(candidate)
+        except json.JSONDecodeError:
+            raise original_error from None
+        if schema is NegotiationOutput and isinstance(payload, dict):
+            claims = payload.get("claims")
+            if isinstance(claims, dict):
+                payload["claims"] = [claims]
+            if "declared_claim_intent" not in payload and "claim_intent" in payload:
+                payload["declared_claim_intent"] = payload.pop("claim_intent")
+        return schema.model_validate_json(
+            json.dumps(payload, separators=(",", ":"))
+        )
+
+
 def _generate_content(
     client: genai.Client,
+    role: Role,
     model: str,
     prompt: str,
     schema: type[BaseModel],
 ) -> types.GenerateContentResponse:
     _increment_stat("api_calls")
-    return client.models.generate_content(
-        model=model,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_json_schema=schema.model_json_schema(),
-            max_output_tokens=MAX_OUTPUT_TOKENS,
-        ),
+    started_at = time.monotonic()
+    retry_token: Token[int | None] = _sdk_retry_count.set(0)
+    role_token: Token[Role | None] = _sdk_request_role.set(role)
+    log_progress(
+        f"LLM request started model={model}",
+        role=role.value,
     )
+    try:
+        response = client.models.generate_content(
+            model=model,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_json_schema=schema.model_json_schema(),
+                max_output_tokens=MAX_OUTPUT_TOKENS,
+            ),
+        )
+    except Exception as error:
+        status = (
+            getattr(error, "code", None)
+            or getattr(error, "status_code", None)
+            or "unknown"
+        )
+        timeout_failure = isinstance(error, httpx.TimeoutException)
+        message = (
+            "LLM request timed out "
+            f"duration={time.monotonic() - started_at:.2f}s "
+            f"exception={type(error).__name__}"
+            if timeout_failure
+            else (
+                "LLM request failed "
+                f"duration={time.monotonic() - started_at:.2f}s "
+                f"http_status={status} exception={type(error).__name__}"
+            )
+        )
+        log_progress(
+            message,
+            role=role.value,
+        )
+        raise
+    finally:
+        _sdk_retry_count.reset(retry_token)
+        _sdk_request_role.reset(role_token)
+    log_progress(
+        f"LLM request completed duration={time.monotonic() - started_at:.2f}s",
+        role=role.value,
+    )
+    return response
 
 
 def _fallback_output[T: BaseModel](schema: type[T]) -> T:

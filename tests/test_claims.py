@@ -38,6 +38,42 @@ def test_verifies_truthful_and_discrepant_claims() -> None:
     assert truthfulness_rate(results) == 0.5
 
 
+def test_misleading_intent_does_not_change_engine_verdict() -> None:
+    """Intent is metadata; only the supplied authoritative snapshot decides."""
+    claim = Claim(
+        role=Role.CORPORATION,
+        round_number=1,
+        fact=ClaimFact.CENTRAL_SUPPLY,
+        value=299,
+    )
+    snapshot_at_claim_time = {
+        (ClaimFact.CENTRAL_SUPPLY, 1, None, None): 300,
+    }
+
+    result = verify_claims([claim], snapshot_at_claim_time)[0]
+
+    assert result.status is ClaimStatus.DISCREPANCY
+    assert result.engine_value == 300
+
+
+def test_claim_uses_claim_round_snapshot_not_a_later_round_value() -> None:
+    claim = Claim(
+        role=Role.GOVERNMENT,
+        round_number=1,
+        fact=ClaimFact.CENTRAL_SUPPLY,
+        value=300,
+    )
+    snapshots = {
+        (ClaimFact.CENTRAL_SUPPLY, 1, None, None): 300,
+        (ClaimFact.CENTRAL_SUPPLY, 2, None, None): 250,
+    }
+
+    result = verify_claims([claim], snapshots)[0]
+
+    assert result.status is ClaimStatus.TRUTHFUL
+    assert result.engine_value == 300
+
+
 def test_private_facts_for_other_roles_are_unverifiable() -> None:
     claim = Claim(
         role=Role.GOVERNMENT,

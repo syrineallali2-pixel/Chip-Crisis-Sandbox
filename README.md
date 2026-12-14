@@ -61,5 +61,28 @@ docs/            approved M1 game mechanics
 tests/           automated engine, bot, and trace contract tests
 agents/          Gemini adapter, response cache, prompts, and private memory
 orchestration/   six-phase-ordered game workflow and resumable runner
-viewer/          reserved for a future trace replay viewer
+viewer/          static pixel-art trace replay and live game viewer
 ```
+
+## Run the live viewer locally
+
+Open two PowerShell windows from the project root. The API keeps the Gemini
+credential on the backend, reads stakeholder models from
+`scenarios/models.json`, and bypasses cached responses for each new game.
+
+Backend window:
+
+```powershell
+$env:GEMINI_API_KEY = "your-key"
+.\.venv\Scripts\python.exe -m orchestration.api
+```
+
+Frontend window:
+
+```powershell
+.\.venv\Scripts\python.exe -m http.server 8000 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8000/viewer/` and select **NEW GAME**. Each completed
+run writes a separate `traces/llm_game_seed_<seed>_<run-id>.json` file. The
+backend listens on `http://127.0.0.1:8765` and only binds to loopback.

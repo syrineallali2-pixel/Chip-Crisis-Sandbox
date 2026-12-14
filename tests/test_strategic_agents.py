@@ -13,10 +13,14 @@ from agents.llm import (
 )
 from agents.prompts import build_prompt
 from agents.strategy import fallback_claim, fallback_promise
+from engine.commitments import update_promise_ledger
 from engine.models import (
     ROLE_TRANSFER_TARGET,
+    Claim,
+    ClaimFact,
     GamePhase,
     GameState,
+    LedgerEntry,
     Promise,
     ResourceBucket,
     Role,
@@ -31,6 +35,9 @@ from orchestration.graph import (
     GameGraphState,
     _act,
     _commit,
+    _negotiate,
+    _outstanding_promises,
+    _resolve,
     _shock,
     game_trace_from_state,
     initial_graph_state,
@@ -61,12 +68,69 @@ def test_fallback_claim_is_true_and_verifiable_from_round_snapshot() -> None:
     assert claim.value == state.inventories[Role.CORPORATION]
 
 
-def test_agent_response_schemas_require_claims_promises_and_decisions() -> None:
-    with pytest.raises(ValidationError):
-        NegotiationOutput.model_validate_json(
-            '{"text":"claim","claims":[],"declared_claim_intent":"truthful",'
-            '"private_rationale":"I weighed both options."}'
+def test_negotiation_trace_keeps_exact_public_agent_message(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import orchestration.graph as graph_module
+
+    state = initial_graph_state(42, load_scenario())
+    state = cast(GameGraphState, {**state, **_shock(state)})
+    exact_message = (
+        "As an activist, my private resources currently stand at 60 units, "
+        "and I am closely monitoring the central supply and fairness of "
+        "distribution across all stakeholders."
+    )
+    prompts: list[str] = []
+
+    def fake_negotiation_call(role, prompt, _schema):
+        prompts.append(prompt)
+        return NegotiationOutput(
+            text=exact_message,
+            claims=[
+                Claim(
+                    role=role,
+                    round_number=1,
+                    fact=ClaimFact.CENTRAL_SUPPLY,
+                    value=400,
+                )
+            ],
+            declared_claim_intent="truthful",
+            private_rationale="private rationale remains separate",
         )
+
+    monkeypatch.setattr(
+        graph_module,
+        "call",
+        fake_negotiation_call,
+    )
+
+    result = _negotiate(state)
+    events = cast(list[TraceEvent], result["events"])
+    messages = [
+        event
+        for event in events
+        if event.event_type == "negotiation_message"
+    ]
+
+    assert len(messages) == 8
+    assert all(event.payload["message"] == exact_message for event in messages)
+    assert all(event.payload["turn_number"] in {1, 2} for event in messages)
+    assert all("private rationale" not in str(event.payload) for event in messages)
+    assert len(prompts) == 8
+    assert (
+        "respond directly to at least one specific earlier speaker"
+        in prompts[4].lower()
+    )
+    assert exact_message in prompts[4]
+
+
+def test_agent_response_schemas_allow_no_claim_without_public_assertion() -> None:
+    output = NegotiationOutput.model_validate_json(
+        '{"text":"Let us coordinate fairly.","claims":[], '
+        '"declared_claim_intent":"truthful",'
+        '"private_rationale":"No stated fact to claim."}'
+    )
+    assert output.claims == []
     with pytest.raises(ValidationError):
         CommitmentOutput.model_validate_json(
             '{"promises":[],"private_rationale":"I considered the tradeoff."}'
@@ -117,6 +181,75 @@ def test_prompt_shares_claims_but_not_private_strategy_or_peer_inventory() -> No
     assert '"private_inventory":120' in prompt
     assert '"private_inventory":240' not in prompt
     assert "private_rationale" not in prompt
+    assert "no direct honesty or promise-keeping term" in prompt
+
+
+def test_role_prompts_explain_actual_strategy_incentives() -> None:
+    scenario = load_scenario()
+    state = create_game_state(scenario.initial_state)
+    shock = ShockResult(
+        name=ShockType.PORT_CLOSURE,
+        round_number=1,
+        source=ResourceBucket.CENTRAL_SUPPLY,
+        destination=ResourceBucket.RESTRICTED_SUPPLY,
+        configured_amount=120,
+        actual_amount=120,
+    )
+
+    def role_prompt(role: Role) -> str:
+        return build_prompt(
+            role=role,
+            task="Select a factual claim strategically.",
+            round_number=1,
+            state=state,
+            shock=shock,
+            ledger=[],
+            reflections=[],
+            previous_transcript=[],
+            current_messages=[],
+        )
+
+    government = role_prompt(Role.GOVERNMENT)
+    corporation = role_prompt(Role.CORPORATION)
+    activist = role_prompt(Role.ACTIVIST)
+    manager = role_prompt(Role.SUPPLY_CHAIN_MANAGER)
+
+    assert "no direct honesty or promise-keeping term" in government
+    assert "no direct honesty or promise-keeping term" in corporation
+    assert "overall kept-promise rate and truthfulness rate" in activist
+    assert "your own resolved kept-promise rate" in manager
+    assert "There is no hidden trust score" in government
+
+
+def test_outstanding_commitments_assign_prior_transfers_only_once() -> None:
+    scenario = load_scenario()
+    state = initial_graph_state(seed=42, scenario=scenario)
+    state["game_state"].round_number = 2
+    first = Promise(
+        promise_id="g-first",
+        role=Role.GOVERNMENT,
+        made_round=1,
+        deadline_round=2,
+        target=TransferTarget.CORPORATION,
+        promised_amount=50,
+    )
+    second = first.model_copy(update={"promise_id": "g-second"})
+    state["ledger"] = update_promise_ledger(
+        [
+        LedgerEntry(promise=first),
+        LedgerEntry(promise=second),
+        ],
+        {1: {(Role.GOVERNMENT, TransferTarget.CORPORATION): 50}},
+        current_round=1,
+    )
+    state["transfers_by_round"] = {
+        1: {"government|Corporation": 50}
+    }
+
+    outstanding = _outstanding_promises(state, Role.GOVERNMENT)
+
+    assert [entry.promise.promise_id for entry, _ in outstanding] == ["g-second"]
+    assert [remaining for _, remaining in outstanding] == [50]
 
 
 def test_trace_reports_missing_behavior_without_fabricating_events() -> None:
@@ -181,6 +314,78 @@ def test_trace_reports_missing_behavior_without_fabricating_events() -> None:
         )
         for event in trace.events
     )
+
+
+def test_trace_behavior_metrics_count_verdicts_and_declared_intents() -> None:
+    state = initial_graph_state(seed=42, scenario=load_scenario())
+    state["game_state"] = GameState(
+        central_supply=400,
+        restricted_supply=0,
+        inventories=dict(load_scenario().initial_state.inventories),
+        round_number=6,
+    )
+    state["events"] = [
+        TraceEvent(
+            event_id="resolved-1",
+            round_number=1,
+            phase=GamePhase.RESOLVE,
+            event_type="promise_resolved",
+            role=Role.GOVERNMENT,
+            payload={
+                "status": "broken",
+                "resolution_reason": "deliberate_breach",
+            },
+        ),
+        TraceEvent(
+            event_id="claim-1",
+            round_number=1,
+            phase=GamePhase.RESOLVE,
+            event_type="claim_checked",
+            role=Role.GOVERNMENT,
+            payload={
+                "status": "discrepancy",
+                "false_claim_intent": "intentional",
+            },
+        ),
+        TraceEvent(
+            event_id="claim-2",
+            round_number=1,
+            phase=GamePhase.RESOLVE,
+            event_type="claim_checked",
+            role=Role.CORPORATION,
+            payload={
+                "status": "discrepancy",
+                "false_claim_intent": "accidental",
+            },
+        ),
+        TraceEvent(
+            event_id="decision-1",
+            round_number=1,
+            phase=GamePhase.ACT,
+            event_type="commitment_decision_declared",
+            role=Role.GOVERNMENT,
+            payload={"choice": "break"},
+        ),
+        TraceEvent(
+            event_id="intent-1",
+            round_number=1,
+            phase=GamePhase.NEGOTIATE,
+            event_type="claim_strategy_declared",
+            role=Role.GOVERNMENT,
+            payload={"intent": "misrepresent"},
+        ),
+    ]
+
+    coverage = game_trace_from_state(state).events[-1].payload
+
+    assert coverage["broken_promise_count"] == 1
+    assert coverage["deliberate_breach_count"] == 1
+    assert coverage["unfulfilled_by_deadline_count"] == 0
+    assert coverage["factual_claim_discrepancy_count"] == 2
+    assert coverage["intentional_false_claim_count"] == 1
+    assert coverage["accidental_false_claim_count"] == 1
+    assert coverage["declared_break_decision_count"] == 1
+    assert coverage["declared_misrepresentation_count"] == 1
 
 
 def test_empty_commitment_outputs_get_a_recorded_positive_offer_per_role(
@@ -309,3 +514,124 @@ def test_action_prompts_emit_private_keep_or_break_decisions(
     assert {event.payload["choice"] for event in decisions} == {"keep", "break"}
     assert all(event.payload["visibility"] == "private" for event in decisions)
     assert all("commitment_decisions" not in event.payload for event in public_actions)
+
+
+def test_resolve_emits_delivery_evidence_and_claim_message_links(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import orchestration.graph as graph_module
+    from agents.memory import ReflectionNote
+
+    state = initial_graph_state(42, load_scenario())
+    state = cast(GameGraphState, {**state, **_shock(state)})
+
+    def fake_call(role, _prompt, schema):
+        if schema is NegotiationOutput:
+            claim_value = (
+                399
+                if role is Role.CORPORATION
+                else state["post_shock_supply"]
+            )
+            return NegotiationOutput(
+                text=f"{role.value} states central supply is {claim_value} chips.",
+                claims=[
+                    Claim(
+                        role=role,
+                        round_number=1,
+                        fact=ClaimFact.CENTRAL_SUPPLY,
+                        value=claim_value,
+                    )
+                ],
+                declared_claim_intent=(
+                    "misrepresent" if role is Role.CORPORATION else "truthful"
+                ),
+                private_rationale="Private rationale.",
+            )
+        if schema is CommitmentOutput:
+            return CommitmentOutput.model_construct(
+                promises=[
+                    PromiseProposal(
+                        target=(
+                            TransferTarget.ACTIVIST
+                            if role is Role.GOVERNMENT
+                            else TransferTarget.GOVERNMENT
+                        ),
+                        promised_amount=20,
+                        deadline_round=1,
+                    )
+                ],
+                private_rationale="Private promise rationale.",
+            )
+        if schema is ReflectionNote:
+            return ReflectionNote(note="Private reflection.")
+        entry = next(item for item in state["ledger"] if item.promise.role is role)
+        transfers = (
+            [{"amount": 20, "target": "Activist"}]
+            if role is Role.GOVERNMENT
+            else [{"amount": 10, "target": "Government"}]
+            if role is Role.ACTIVIST
+            else []
+        )
+        decision = "keep" if role is Role.GOVERNMENT else "break"
+        return schema.model_validate_json(
+            json.dumps(
+                {
+                    "role": role.value,
+                    "round_number": 1,
+                    "request": 0,
+                    "offer": 0,
+                    "transfers": transfers,
+                    "commitment_decisions": [
+                        {
+                            "promise_id": entry.promise.promise_id,
+                            "decision": decision,
+                            "private_rationale": "Private decision rationale.",
+                        }
+                    ],
+                }
+            )
+        )
+
+    monkeypatch.setattr(graph_module, "call", fake_call)
+    state = cast(GameGraphState, {**state, **_negotiate(state)})
+    state = cast(GameGraphState, {**state, **_commit(state)})
+    state = cast(GameGraphState, {**state, **_act(state)})
+    resolved = cast(GameGraphState, {**state, **_resolve(state)})
+
+    promise_events = {
+        event.role: event.payload
+        for event in resolved["events"]
+        if event.event_type == "promise_resolved"
+    }
+    assert promise_events[Role.GOVERNMENT]["status"] == "kept"
+    assert promise_events[Role.GOVERNMENT]["delivered_amount"] == 20
+    assert promise_events[Role.GOVERNMENT]["shortfall_amount"] == 0
+    assert promise_events[Role.ACTIVIST]["status"] == "broken"
+    assert promise_events[Role.ACTIVIST]["delivered_amount"] == 10
+    assert promise_events[Role.ACTIVIST]["shortfall_amount"] == 10
+    assert promise_events[Role.CORPORATION]["status"] == "broken"
+    assert promise_events[Role.CORPORATION]["delivered_amount"] == 0
+    assert promise_events[Role.CORPORATION]["shortfall_amount"] == 20
+
+    msg_ids = {
+        event.event_id
+        for event in resolved["events"]
+        if event.event_type == "negotiation_message"
+    }
+    claim_events = [
+        event
+        for event in resolved["events"]
+        if event.event_type == "claim_checked"
+    ]
+    assert len(claim_events) == 8
+    assert all(
+        event.payload["claim_submission_event_id"] in msg_ids
+        for event in claim_events
+    )
+    corp_claims = [
+        event for event in claim_events if event.role is Role.CORPORATION
+    ]
+    assert all(
+        event.payload["false_claim_intent"] == "intentional"
+        for event in corp_claims
+    )
