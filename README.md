@@ -6,6 +6,10 @@ M1 implements the deterministic engine; M2 adds Gemini agents and a resumable
 LangGraph runner. The engine remains authoritative for game state, resource
 allocation, shocks, promises, claims, payoffs, and trace output.
 
+
+https://github.com/user-attachments/assets/da59fa5a-22a8-49b5-97da-dce2808ff580
+
+
 ## Project status
 
 M1 and the minimal M2 integration are implemented. Approved mechanics and M2
